@@ -1,0 +1,3827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src https://generativelanguage.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:;">
+  <title>VoteSamajh — Indian Election Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Yatra+One&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0A1628;
+      --navy-card: #111F38;
+      --navy-light: #1A2F50;
+      --saffron: #FF9933;
+      --saffron-dim: #CC7A28;
+      --green: #138808;
+      --white: #F5F5F0;
+      --muted: #8899AA;
+      --border: rgba(255, 153, 51, 0.15);
+      --glass: rgba(255, 153, 51, 0.05);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --radius: 16px;
+      --radius-sm: 8px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--navy);
+      color: var(--white);
+      font-family: 'Noto Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    .font-display {
+      font-family: 'Yatra One', cursive;
+      font-weight: normal;
+    }
+
+    h1 {
+      font-size: 3rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--saffron);
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .mono {
+      font-family: 'Courier New', monospace;
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--saffron);
+      outline-offset: 3px;
+    }
+
+    /* Background Chakra */
+    #bg-chakra {
+      position: fixed;
+      bottom: -100px;
+      right: -100px;
+      width: 600px;
+      height: 600px;
+      opacity: 0.03;
+      z-index: -1;
+      animation: rotate-chakra 60s linear infinite;
+      pointer-events: none;
+      fill: none;
+      stroke: var(--white);
+      stroke-width: 2;
+    }
+
+    @keyframes rotate-chakra {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Glassmorphism Cards */
+    .vs-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .vs-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+      border-color: rgba(255, 153, 51, 0.3);
+    }
+
+    /* Buttons */
+    .vs-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-family: inherit;
+      text-decoration: none;
+      font-size: 1rem;
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .vs-btn--primary {
+      background: var(--saffron);
+      color: var(--navy);
+    }
+
+    .vs-btn--primary:hover:not(:disabled) {
+      background: #ffaa55;
+      box-shadow: 0 0 20px rgba(255, 153, 51, 0.4);
+    }
+
+    .vs-btn--secondary {
+      background: transparent;
+      color: var(--saffron);
+      border: 1px solid var(--saffron);
+    }
+
+    .vs-btn--secondary:hover:not(:disabled) {
+      background: rgba(255, 153, 51, 0.1);
+      box-shadow: 0 0 20px rgba(255, 153, 51, 0.4);
+    }
+
+    .vs-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Forms */
+    .vs-input {
+      width: 100%;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .vs-input:focus {
+      border-color: var(--saffron);
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(255, 153, 51, 0.2);
+    }
+
+    /* Layout */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-card) 100%);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      padding: 2rem 1rem;
+    }
+
+    .sidebar__brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+      padding: 0 1rem;
+    }
+
+    .sidebar__brand-icon {
+      width: 40px;
+      height: 40px;
+      stroke: var(--saffron);
+      animation: rotate-chakra 20s linear infinite;
+    }
+
+    .sidebar__brand-text {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.75rem;
+      color: var(--saffron);
+    }
+
+    .sidebar__tagline {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: var(--saffron);
+      background: var(--glass);
+    }
+
+    .nav-item.active {
+      border-left-color: var(--saffron);
+    }
+
+    .sidebar__footer {
+      padding: 1rem;
+      background: var(--glass);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(19, 136, 8, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      70% {
+        box-shadow: 0 0 0 10px rgba(19, 136, 8, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(19, 136, 8, 0);
+      }
+    }
+
+    /* Mobile Nav */
+    .mobile-topbar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: rgba(10, 22, 40, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 40;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-bottombar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 65px;
+      background: rgba(17, 31, 56, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 40;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    .mobile-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+    }
+
+    .mobile-tab.active {
+      color: var(--saffron);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      margin-left: 280px;
+      padding: 40px;
+      width: calc(100% - 280px);
+      max-width: 1100px;
+      margin-right: auto;
+      position: relative;
+    }
+
+    .page-section {
+      display: none;
+      animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Grid Utilities */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ---- Page Specific Styles ---- */
+
+    /* Home */
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero__content {
+      flex: 0 0 60%;
+    }
+
+    .hero__title-hi {
+      font-size: 4rem;
+      color: var(--saffron);
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      margin-bottom: -10px;
+    }
+
+    .hero__title-en {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: slideUp 1s 0.3s forwards;
+    }
+
+    .hero__desc {
+      font-size: 1.25rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+    }
+
+    .hero__ctas {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero__badges {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero__visual {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      background: var(--navy-card);
+      padding: 2rem;
+      border-radius: var(--radius);
+      text-align: center;
+      margin: 4rem 0;
+      border: 1px solid var(--border);
+    }
+
+    .stat-val {
+      font-size: 2.5rem;
+      font-family: 'Yatra One';
+      color: var(--saffron);
+    }
+
+    .stat-lbl {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .news-ticker {
+      margin-top: 4rem;
+      padding: 1rem;
+      background: var(--navy-card);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+    }
+
+    .ticker-wrap {
+      display: inline-block;
+      animation: ticker 25s linear infinite;
+    }
+
+    .ticker-wrap:hover {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-block;
+      padding: 0 2rem;
+      color: var(--saffron);
+    }
+
+    @keyframes ticker {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    /* Chat */
+    .chat-layout {
+      display: flex;
+      gap: 2rem;
+      height: calc(100vh - 80px);
+    }
+
+    .chat-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--navy-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .msg {
+      max-width: 80%;
+      padding: 1rem;
+      line-height: 1.6;
+      word-wrap: break-word;
+    }
+
+    .msg--user {
+      align-self: flex-end;
+      background: rgba(255, 153, 51, 0.15);
+      border-radius: 18px 18px 4px 18px;
+    }
+
+    .msg--ai {
+      align-self: flex-start;
+      background: var(--navy-light);
+      border-radius: 18px 18px 18px 4px;
+      border: 1px solid var(--border);
+    }
+
+    .msg-time {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      text-align: right;
+    }
+
+    .chat-input-area {
+      padding: 1rem 1.5rem;
+      background: var(--navy);
+      border-top: 1px solid var(--border);
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .chip {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .chip:hover {
+      background: var(--saffron);
+      color: var(--navy);
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-end;
+    }
+
+    .chat-textarea {
+      flex: 1;
+      min-height: 44px;
+      max-height: 120px;
+      resize: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .chat-sidebar {
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .topic-btn {
+      text-align: left;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+
+    .topic-btn:hover {
+      border-color: var(--saffron);
+      transform: translateX(4px);
+    }
+
+    .typing-indicator {
+      display: none;
+      align-self: flex-start;
+      background: var(--navy-light);
+      padding: 1rem;
+      border-radius: 18px;
+      gap: 4px;
+    }
+
+    .typing-indicator.active {
+      display: flex;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--muted);
+      border-radius: 50%;
+      animation: bounce 1.4s infinite ease-in-out both;
+    }
+
+    .dot:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0);
+      }
+
+      40% {
+        transform: scale(1);
+      }
+    }
+
+    /* Learn */
+    .learn-layout {
+      display: flex;
+      gap: 2rem;
+      min-height: calc(100vh - 100px);
+    }
+
+    .learn-menu {
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .module-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--white);
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .module-btn:hover,
+    .module-btn.active {
+      background: var(--glass);
+      border-color: var(--saffron);
+    }
+
+    .mod-prog-circle {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+    }
+
+    .mod-prog-circle.done {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .learn-content {
+      flex: 1;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+    }
+
+    .learn-pane {
+      display: none;
+      animation: fadeIn 0.3s;
+    }
+
+    .learn-pane.active {
+      display: block;
+    }
+
+    .wizard-progress {
+      display: flex;
+      height: 4px;
+      background: var(--navy-light);
+      margin-bottom: 2rem;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .wizard-bar {
+      height: 100%;
+      background: var(--saffron);
+      transition: width 0.3s;
+      width: 0%;
+    }
+
+    .wizard-step {
+      display: none;
+    }
+
+    .wizard-step.active {
+      display: block;
+      animation: fadeIn 0.3s;
+    }
+
+    .wizard-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .doc-item {
+      background: var(--navy-light);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .evm-sim {
+      background: #E2E8F0;
+      padding: 2rem;
+      border-radius: var(--radius-sm);
+      color: #1A202C;
+      display: flex;
+      gap: 2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .evm-bu {
+      flex: 1;
+      background: #CBD5E0;
+      border: 2px solid #718096;
+      padding: 1rem;
+    }
+
+    .evm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid #A0AEC0;
+    }
+
+    .evm-btn {
+      width: 30px;
+      height: 30px;
+      background: #3182CE;
+      border-radius: 50%;
+      border: 2px solid #2B6CB0;
+      cursor: pointer;
+    }
+
+    .evm-lamp {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #4A5568;
+      margin-left: 10px;
+    }
+
+    .evm-lamp.on {
+      background: #E53E3E;
+      box-shadow: 0 0 10px red;
+    }
+
+    .evm-cu {
+      width: 150px;
+      background: #E2E8F0;
+      border: 2px solid #718096;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .evm-display {
+      background: #C6F6D5;
+      border: 1px solid #276749;
+      width: 100%;
+      height: 40px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      font-weight: bold;
+      color: black;
+    }
+
+    .vvpat-box {
+      margin-top: 1rem;
+      width: 100%;
+      height: 100px;
+      background: white;
+      border: 2px solid #000;
+      position: relative;
+      overflow: hidden;
+      display: none;
+    }
+
+    .vvpat-slip {
+      position: absolute;
+      top: -100px;
+      left: 10%;
+      width: 80%;
+      background: #ffffe0;
+      padding: 10px;
+      border: 1px solid #ccc;
+      font-size: 12px;
+      color: black;
+      text-align: center;
+      transition: top 0.5s;
+    }
+
+    .vvpat-slip.show {
+      top: 10px;
+    }
+
+    table.vs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    table.vs-table th,
+    table.vs-table td {
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      text-align: left;
+    }
+
+    table.vs-table th {
+      background: var(--navy-light);
+      color: var(--saffron);
+    }
+
+    /* Timeline Component */
+    .timeline {
+      position: relative;
+      margin: 2rem 0;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--border);
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    .tl-item:last-child {
+      margin-bottom: 0;
+    }
+    .tl-dot {
+      position: absolute;
+      left: -2.3rem;
+      top: 0;
+      background: var(--navy-card);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .tl-content {
+      background: var(--navy-light);
+      padding: 1.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .tl-date {
+      font-weight: bold;
+      color: var(--saffron);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Quiz */
+    .quiz-start,
+    .quiz-results {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .quiz-area {
+      max-width: 800px;
+      margin: 0 auto;
+      display: none;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      color: var(--muted);
+    }
+
+    .q-progress {
+      height: 8px;
+      background: var(--navy-light);
+      border-radius: 4px;
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+
+    .q-bar {
+      height: 100%;
+      background: var(--saffron);
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .q-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3rem;
+    }
+
+    .q-text {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      color: var(--white);
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .q-opt {
+      background: var(--navy-light);
+      border: 2px solid var(--border);
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .q-opt:hover:not(:disabled) {
+      border-color: var(--saffron);
+    }
+
+    .q-opt.correct {
+      background: rgba(19, 136, 8, 0.2);
+      border-color: var(--green);
+    }
+
+    .q-opt.wrong {
+      background: rgba(229, 62, 62, 0.2);
+      border-color: #E53E3E;
+    }
+
+    .q-opt:disabled {
+      cursor: default;
+    }
+
+    .q-exp {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: rgba(255, 153, 51, 0.1);
+      border-left: 4px solid var(--saffron);
+      border-radius: 4px;
+      display: none;
+      animation: fadeIn 0.4s;
+    }
+
+    .score-ring {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 2rem;
+      position: relative;
+    }
+
+    .score-circle {
+      fill: none;
+      stroke: var(--navy-light);
+      stroke-width: 10;
+    }
+
+    .score-circle-val {
+      fill: none;
+      stroke: var(--saffron);
+      stroke-width: 10;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      transition: stroke-dashoffset 1.5s ease-out;
+      stroke-linecap: round;
+    }
+
+    .score-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--white);
+      font-family: 'Yatra One';
+    }
+
+    /* Timeline */
+    .tl-select {
+      max-width: 400px;
+      margin-bottom: 2rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+      margin-top: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -40px;
+      width: 32px;
+      height: 32px;
+      background: var(--navy-card);
+      border: 2px solid var(--saffron);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(-50%);
+      z-index: 2;
+      font-size: 14px;
+    }
+
+    .tl-content {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      margin-left: 1rem;
+    }
+
+    .tl-date {
+      color: var(--saffron);
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      font-family: monospace;
+    }
+
+    /* Glossary */
+    .gloss-search {
+      margin-bottom: 2rem;
+    }
+
+    .gloss-search input {
+      font-size: 1.25rem;
+      padding: 1rem 1.5rem;
+      border-radius: 30px;
+    }
+
+    .gloss-filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filter-pill {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--saffron);
+      color: var(--navy);
+    }
+
+    .gloss-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gloss-term {
+      font-size: 1.5rem;
+      margin: 0.5rem 0;
+      color: var(--white);
+    }
+
+    .gloss-def {
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .gloss-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .gloss-badge {
+      background: var(--navy-light);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Tools */
+    .tool-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tool-card p {
+      margin-bottom: 1.5rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    /* Dashboard */
+    .dash-stats {
+      margin-bottom: 3rem;
+    }
+
+    .dash-stat-card {
+      text-align: center;
+      padding: 2rem;
+      background: var(--navy-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .dash-val {
+      font-size: 2.5rem;
+      color: var(--saffron);
+      font-family: 'Yatra One';
+      margin-bottom: 0.5rem;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1rem;
+    }
+
+    .badge-item {
+      text-align: center;
+      padding: 1rem;
+      background: var(--navy-card);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      filter: grayscale(1);
+      opacity: 0.5;
+      transition: var(--transition);
+    }
+
+    .badge-item.earned {
+      filter: grayscale(0);
+      opacity: 1;
+      border-color: var(--saffron);
+      box-shadow: 0 0 15px rgba(255, 153, 51, 0.2);
+    }
+
+    .badge-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Modals & Toasts */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 22, 40, 0.8);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--navy-card);
+      border: 1px solid var(--saffron);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--navy-card);
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid;
+      box-shadow: var(--shadow);
+      animation: slideInToast 0.3s forwards;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 250px;
+    }
+
+    .toast.success {
+      border-left-color: var(--green);
+    }
+
+    .toast.info {
+      border-left-color: var(--saffron);
+    }
+
+    .toast.error {
+      border-left-color: #E53E3E;
+    }
+
+    @keyframes slideInToast {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-topbar,
+      .mobile-bottombar {
+        display: flex;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 80px 20px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero__desc {
+        margin: 0 auto 2rem;
+      }
+
+      .hero__ctas {
+        justify-content: center;
+      }
+
+      .hero__badges {
+        justify-content: center;
+      }
+
+      .stats-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-layout {
+        flex-direction: column;
+      }
+
+      .chat-sidebar {
+        display: none;
+      }
+
+      .learn-layout {
+        flex-direction: column;
+      }
+
+      .learn-menu {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+
+      .module-btn {
+        white-space: nowrap;
+      }
+
+      .evm-sim {
+        flex-direction: column;
+      }
+
+      .evm-cu {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background SVG -->
+  <svg id="bg-chakra" viewBox="0 0 100 100" aria-hidden="true"></svg>
+
+  <!-- Desktop Sidebar -->
+  <nav class="sidebar" role="navigation" aria-label="Main Navigation">
+    <div class="sidebar__brand">
+      <svg class="sidebar__brand-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="4" />
+        <circle cx="50" cy="50" r="10" fill="currentColor" />
+      </svg>
+      <div class="sidebar__brand-text">VoteSamajh</div>
+    </div>
+    <div class="sidebar__tagline" data-i18n="tagline">Democracy Explained.</div>
+
+    <div class="nav-list" id="desktop-nav">
+      <a href="#home" class="nav-item active" data-route="home">🏠 <span data-i18n="nav_home">Home</span></a>
+      <a href="#chat" class="nav-item" data-route="chat">💬 <span data-i18n="nav_chat">AI Assistant</span></a>
+      <a href="#learn" class="nav-item" data-route="learn">📚 <span data-i18n="nav_learn">Learn</span></a>
+      <a href="#quiz" class="nav-item" data-route="quiz">🧠 <span data-i18n="nav_quiz">Quiz</span></a>
+      <a href="#timeline" class="nav-item" data-route="timeline">📅 <span data-i18n="nav_timeline">Timeline</span></a>
+      <a href="#glossary" class="nav-item" data-route="glossary">📖 <span data-i18n="nav_glossary">Glossary</span></a>
+      <a href="#tools" class="nav-item" data-route="tools">🔗 <span data-i18n="nav_tools">Google Tools</span></a>
+      <a href="#dashboard" class="nav-item" data-route="dashboard">📊 <span
+          data-i18n="nav_dashboard">Dashboard</span></a>
+    </div>
+
+    <div class="sidebar__footer">
+      <div class="pulse-dot"></div>
+      <span data-i18n="eci_help">ECI Helpline: 1950</span>
+    </div>
+  </nav>
+
+  <!-- Mobile Topbar -->
+  <header class="mobile-topbar">
+    <div class="sidebar__brand-text" style="font-size:1.5rem">VoteSamajh</div>
+    <button class="vs-btn vs-btn--secondary" style="padding:0.25rem 0.5rem; min-width:auto" onclick="App.toggleLang()"
+      id="langToggleMobile">हि</button>
+  </header>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="mobile-bottombar" id="mobile-nav">
+    <a href="#home" class="mobile-tab active" data-route="home"><span
+        style="font-size:1.25rem">🏠</span><span>Home</span></a>
+    <a href="#chat" class="mobile-tab" data-route="chat"><span style="font-size:1.25rem">💬</span><span>Chat</span></a>
+    <a href="#learn" class="mobile-tab" data-route="learn"><span
+        style="font-size:1.25rem">📚</span><span>Learn</span></a>
+    <a href="#quiz" class="mobile-tab" data-route="quiz"><span style="font-size:1.25rem">🧠</span><span>Quiz</span></a>
+    <a href="#dashboard" class="mobile-tab" data-route="dashboard"><span
+        style="font-size:1.25rem">📊</span><span>Dash</span></a>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content" role="main">
+
+    <!-- Language Toggle Desktop (fixed top right) -->
+    <div style="position:absolute; top:20px; right:40px; display:none;" id="desktopLangContainer">
+      <button class="vs-btn vs-btn--secondary" onclick="App.toggleLang()" id="langToggleDesktop">English |
+        हिन्दी</button>
+    </div>
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-section active">
+      <div class="hero">
+        <div class="hero__content">
+          <div class="hero__title-hi">समझो</div>
+          <h1 class="hero__title-en">Your Democracy</h1>
+          <p class="hero__desc" data-i18n="hero_desc">India's most comprehensive election education platform.
+            Nonpartisan. Multilingual. Built for every Indian citizen.</p>
+          <div class="hero__ctas">
+            <a href="#learn" class="vs-btn vs-btn--primary">Start Learning →</a>
+            <a href="#chat" class="vs-btn vs-btn--secondary">Talk to AI</a>
+          </div>
+          <div class="hero__badges">
+            <span>🏛️ ECI Guidelines</span>
+            <span>📜 Constitution</span>
+            <span>🗳️ Nonpartisan</span>
+          </div>
+        </div>
+        <div class="hero__visual" id="evm-svg-container">
+          <!-- EVM SVG drawn via JS -->
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div>
+          <div class="stat-val" data-target="968">0</div>
+          <div class="stat-lbl">Million Voters</div>
+        </div>
+        <div>
+          <div class="stat-val" data-target="105">0</div>
+          <div class="stat-lbl">Lakh Booths</div>
+        </div>
+        <div>
+          <div class="stat-val" data-target="543">0</div>
+          <div class="stat-lbl">LS Seats</div>
+        </div>
+        <div>
+          <div class="stat-val" data-target="28">0</div>
+          <div class="stat-lbl">States/UTs</div>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:2rem">Featured Modules</h2>
+      <div class="grid-3">
+        <a href="#learn" class="vs-card" style="text-decoration:none; color:inherit"
+          onclick="AppState.set('currentModule', 1)">
+          <h3 style="color:var(--saffron)">🗳️ How to Vote</h3>
+          <p class="gloss-def">Step-by-step guide from registration to ballot box.</p>
+        </a>
+        <a href="#learn" class="vs-card" style="text-decoration:none; color:inherit"
+          onclick="AppState.set('currentModule', 2)">
+          <h3 style="color:var(--saffron)">🏛️ Election Types</h3>
+          <p class="gloss-def">Lok Sabha, Vidhan Sabha, Panchayat & more.</p>
+        </a>
+        <a href="#learn" class="vs-card" style="text-decoration:none; color:inherit"
+          onclick="AppState.set('currentModule', 3)">
+          <h3 style="color:var(--saffron)">⚡ EVM Deep Dive</h3>
+          <p class="gloss-def">How India's electronic voting machines work.</p>
+        </a>
+      </div>
+
+      <div class="news-ticker">
+        <div class="ticker-wrap">
+          <span class="ticker-item">📢 Voter registration open at voters.eci.gov.in</span>
+          <span class="ticker-item">🗳️ Report violations with cVIGIL app</span>
+          <span class="ticker-item">📅 Check election dates in Timeline</span>
+          <span class="ticker-item">🧠 Test knowledge in Quiz</span>
+          <!-- Duplicate for infinite scroll -->
+          <span class="ticker-item">📢 Voter registration open at voters.eci.gov.in</span>
+          <span class="ticker-item">🗳️ Report violations with cVIGIL app</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: CHAT -->
+    <section id="page-chat" class="page-section">
+      <div class="chat-layout">
+        <div class="chat-main">
+          <div class="chat-header">
+            <div>
+              <h2 style="margin:0; font-size:1.5rem">💬 VoteSamajh AI</h2>
+              <div style="font-size:0.8rem; color:var(--muted); display:flex; align-items:center; gap:5px;">
+                <div class="pulse-dot" style="width:6px;height:6px"></div> Nonpartisan • Multilingual • Powered by
+                Google Gemini AI
+              </div>
+            </div>
+            <div style="display:flex; gap:0.5rem">
+              <button class="vs-btn vs-btn--secondary" style="padding:0.5rem" onclick="ChatModule.clear()"
+                title="Clear Chat">🗑️</button>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chat-messages" aria-live="polite">
+            <div class="msg msg--ai">
+              <div>Namaste! I am VoteSamajh, your nonpartisan Indian Election Education Assistant. How can I help you
+                today?</div>
+              <div class="msg-time">System</div>
+            </div>
+          </div>
+
+          <div class="typing-indicator" id="chat-typing">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+
+          <div class="chat-input-area">
+            <div class="quick-chips">
+              <button class="chip" onclick="ChatModule.sendText('How do I register to vote?')">📋 Register to
+                vote</button>
+              <button class="chip" onclick="ChatModule.sendText('What is an EVM?')">⚡ What is EVM?</button>
+              <button class="chip" onclick="ChatModule.sendText('How are votes counted?')">📊 Vote counting</button>
+              <button class="chip" onclick="ChatModule.sendText('What is MCC?')">🚨 MCC rules</button>
+            </div>
+            <div class="chat-input-row">
+              <textarea id="chat-input" class="chat-textarea vs-input"
+                placeholder="Ask about elections... (Shift+Enter for new line)" maxlength="500"></textarea>
+              <button id="chat-send" class="vs-btn vs-btn--primary" onclick="ChatModule.send()">➤</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px">
+              <span style="font-size:0.75rem; color:var(--saffron);">⚡ Powered by Google Gemini</span>
+              <div style="text-align:right; font-size:0.75rem; color:var(--muted);" id="chat-char-count">0 / 500</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-sidebar">
+          <h3>Popular Questions</h3>
+          <button class="topic-btn" onclick="ChatModule.sendText('What documents do I need to vote?')">1. Documents
+            needed to vote?</button>
+          <button class="topic-btn" onclick="ChatModule.sendText('What is NOTA and when should I use it?')">2. What is
+            NOTA?</button>
+          <button class="topic-btn" onclick="ChatModule.sendText('Can I vote if I lost my Voter ID?')">3. Lost Voter
+            ID?</button>
+          <button class="topic-btn" onclick="ChatModule.sendText('How do I report a MCC violation?')">4. Report MCC
+            violation?</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: LEARN -->
+    <section id="page-learn" class="page-section">
+      <h2 style="margin-bottom:2rem">Interactive Learning Modules</h2>
+      <div class="learn-layout">
+        <div class="learn-menu" id="learn-menu">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="learn-content" id="learn-content">
+          <!-- Active module rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: QUIZ -->
+    <section id="page-quiz" class="page-section">
+      <div id="quiz-start" class="quiz-start vs-card">
+        <h1 style="color:var(--saffron); margin-bottom:1rem">🧠 Test Your Election IQ</h1>
+        <p style="margin-bottom:2rem; color:var(--muted)">20 questions covering voter registration, EVM, constitutional
+          provisions, and rules.</p>
+        <p style="margin-bottom:2rem">Best Score: <span id="quiz-best-score" class="font-display"
+            style="color:var(--saffron); font-size:1.5rem">0</span> / 20</p>
+        <button class="vs-btn vs-btn--primary" style="font-size:1.2rem; padding:1rem 3rem"
+          onclick="QuizModule.start()">Start Quiz →</button>
+      </div>
+
+      <div id="quiz-area" class="quiz-area">
+        <div class="q-header">
+          <span>Question <span id="q-num">1</span> of 20</span>
+          <span>Score: <span id="q-score">0</span></span>
+        </div>
+        <div class="q-progress">
+          <div class="q-bar" id="q-bar"></div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-text" id="q-text">Question text goes here?</div>
+          <div class="q-options" id="q-options">
+            <!-- Buttons injected -->
+          </div>
+          <div class="q-exp" id="q-exp"></div>
+          <div style="text-align:right; margin-top:2rem; display:none" id="q-next-wrap">
+            <button class="vs-btn vs-btn--primary" onclick="QuizModule.next()">Next Question →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-results" class="quiz-results vs-card" style="display:none">
+        <h2>Quiz Complete!</h2>
+        <div class="score-ring">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <circle class="score-circle" cx="75" cy="75" r="70"></circle>
+            <circle class="score-circle-val" id="score-svg-val" cx="75" cy="75" r="70"></circle>
+          </svg>
+          <div class="score-text" id="score-text-val">0</div>
+        </div>
+        <h3 id="score-badge" style="color:var(--saffron); margin-bottom:2rem"></h3>
+        <div style="display:flex; justify-content:center; gap:1rem">
+          <button class="vs-btn vs-btn--secondary" onclick="QuizModule.reset()">Retake Quiz</button>
+          <button class="vs-btn vs-btn--primary" onclick="alert('Score copied to clipboard!')">Share Score</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: TIMELINE -->
+    <section id="page-timeline" class="page-section">
+      <h2 style="margin-bottom:1rem">Election Timeline Visualizer</h2>
+      <p style="color:var(--muted); margin-bottom:2rem">Track standard election phases for your state.</p>
+
+      <select id="tl-state" class="vs-input tl-select" onchange="TimelineModule.render()">
+        <option value="Uttar Pradesh">Uttar Pradesh</option>
+        <option value="Maharashtra">Maharashtra</option>
+        <option value="Bihar">Bihar</option>
+        <option value="Tamil Nadu">Tamil Nadu</option>
+        <option value="West Bengal">West Bengal</option>
+      </select>
+
+      <div class="vs-card" style="margin-bottom:2rem" id="tl-stats">
+        <!-- Stats injected -->
+      </div>
+
+      <div class="timeline" id="tl-list">
+        <!-- Timeline items injected -->
+      </div>
+    </section>
+
+    <!-- PAGE 6: GLOSSARY -->
+    <section id="page-glossary" class="page-section">
+      <h2 style="margin-bottom:1rem">Election Glossary</h2>
+      <div class="gloss-search">
+        <input type="text" id="gloss-input" class="vs-input"
+          placeholder="Search terms (e.g. EVM, NOTA, Article 324)...">
+      </div>
+      <div class="gloss-filters" id="gloss-filters">
+        <!-- Pills -->
+      </div>
+      <p style="color:var(--muted); margin-bottom:1.5rem" id="gloss-count">30 terms found</p>
+      <div class="grid-3" id="gloss-grid">
+        <!-- Cards -->
+      </div>
+    </section>
+
+    <!-- PAGE 7: TOOLS -->
+    <section id="page-tools" class="page-section">
+      <h2 style="margin-bottom:1rem">🔗 Google Tools for Indian Voters</h2>
+      <p style="color:var(--muted); margin-bottom:3rem">Use Google's powerful services to make your election experience
+        easier.</p>
+
+      <div class="grid-4" id="tools-grid">
+        <!-- Injected via JS -->
+      </div>
+
+      <h3 style="margin-top:4rem; margin-bottom:2rem; color:var(--saffron)">⚡ Official ECI Links</h3>
+      <div class="grid-4">
+        <a href="https://eci.gov.in" target="_blank" class="vs-card"
+          style="text-align:center; text-decoration:none; color:inherit">
+          <div style="font-size:2rem; margin-bottom:0.5rem">🏛️</div>
+          <div>ECI Website</div>
+        </a>
+        <a href="https://voters.eci.gov.in" target="_blank" class="vs-card"
+          style="text-align:center; text-decoration:none; color:inherit">
+          <div style="font-size:2rem; margin-bottom:0.5rem">📋</div>
+          <div>Voter Portal</div>
+        </a>
+        <a href="https://cvigil.eci.gov.in" target="_blank" class="vs-card"
+          style="text-align:center; text-decoration:none; color:inherit">
+          <div style="font-size:2rem; margin-bottom:0.5rem">📱</div>
+          <div>cVIGIL App</div>
+        </a>
+        <a href="https://results.eci.gov.in" target="_blank" class="vs-card"
+          style="text-align:center; text-decoration:none; color:inherit">
+          <div style="font-size:2rem; margin-bottom:0.5rem">📊</div>
+          <div>Results Portal</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- PAGE 8: DASHBOARD -->
+    <section id="page-dashboard" class="page-section">
+      <h2 style="margin-bottom:1rem">📊 Your Learning Dashboard</h2>
+
+      <div class="grid-4 dash-stats">
+        <div class="dash-stat-card">
+          <div class="dash-val" id="dash-quiz-val">0</div>
+          <div style="color:var(--muted); font-size:0.9rem">Quiz Best Score</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-val" id="dash-mod-val">0/6</div>
+          <div style="color:var(--muted); font-size:0.9rem">Modules Done</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-val" id="dash-chat-val">0</div>
+          <div style="color:var(--muted); font-size:0.9rem">AI Messages</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-val" id="dash-badge-val">0</div>
+          <div style="color:var(--muted); font-size:0.9rem">Badges Earned</div>
+        </div>
+      </div>
+
+      <h3 style="color:var(--saffron); margin-bottom:1.5rem">🏆 Achievement Badges</h3>
+      <div class="badges-grid" id="badges-grid" style="margin-bottom:4rem">
+        <!-- Badges -->
+      </div>
+
+      <div style="text-align:right">
+        <button class="vs-btn vs-btn--secondary"
+          onclick="if(confirm('Reset all progress?')) { localStorage.clear(); location.reload(); }">🗑️ Reset
+          Data</button>
+      </div>
+    </section>
+  </main>
+
+
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-overlay" id="keys-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="document.getElementById('keys-modal').classList.remove('active')">×</button>
+      <h2 style="margin-top:0">Keyboard Shortcuts</h2>
+      <div style="display:flex; flex-direction:column; gap:1rem; margin-top:1.5rem">
+        <div style="display:flex; justify-content:space-between"><span>Focus Chat</span> <kbd class="mono"
+            style="background:var(--navy-light); padding:2px 8px; border-radius:4px"> / </kbd></div>
+        <div style="display:flex; justify-content:space-between"><span>Go to Home</span> <kbd class="mono"
+            style="background:var(--navy-light); padding:2px 8px; border-radius:4px"> h </kbd></div>
+        <div style="display:flex; justify-content:space-between"><span>Go to Chat</span> <kbd class="mono"
+            style="background:var(--navy-light); padding:2px 8px; border-radius:4px"> c </kbd></div>
+        <div style="display:flex; justify-content:space-between"><span>Go to Learn</span> <kbd class="mono"
+            style="background:var(--navy-light); padding:2px 8px; border-radius:4px"> l </kbd></div>
+        <div style="display:flex; justify-content:space-between"><span>Go to Quiz</span> <kbd class="mono"
+            style="background:var(--navy-light); padding:2px 8px; border-radius:4px"> q </kbd></div>
+        <div style="display:flex; justify-content:space-between"><span>Shortcuts</span> <kbd class="mono"
+            style="background:var(--navy-light); padding:2px 8px; border-radius:4px"> ? </kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-container"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // CONFIG & STATE
+      // ==========================================
+      const CONFIG = {
+        API_KEY: 'AIzaSyBC6kS45FPXKkcAO-UnHyVlxr_7ee27k3s',
+        API_URL: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+        MAX_TOKENS: 1000,
+        MAX_INPUT_CHARS: 500,
+        MAX_CHAT_HISTORY: 50,
+        DEBOUNCE_MS: 200,
+        RATE_LIMIT_MS: 2000,
+        TOAST_DURATION: 4000
+      };
+
+      const AppState = {
+        data: {
+          chatHistory: [],
+          quizScore: 0,
+          bestScore: 0,
+          modulesDone: [],
+          badges: [],
+          lang: 'en'
+        },
+        init() {
+          ['chatHistory', 'bestScore', 'modulesDone', 'badges', 'lang'].forEach(k => {
+            const v = localStorage.getItem('vs_' + k);
+            if (v) this.data[k] = JSON.parse(v);
+          });
+          if (this.data.lang === 'hi') window.document.documentElement.lang = 'hi';
+        },
+        get(k) { return this.data[k]; },
+        set(k, v) {
+          this.data[k] = v;
+          if (['chatHistory', 'bestScore', 'modulesDone', 'badges', 'lang'].includes(k)) {
+            localStorage.setItem('vs_' + k, JSON.stringify(v));
+          }
+          DashboardModule.update();
+        },
+        awardBadge(id) {
+          if (!this.data.badges.includes(id)) {
+            const b = [...this.data.badges, id];
+            this.set('badges', b);
+            Utils.toast('Achievement Unlocked: ' + id, 'success');
+          }
+        }
+      };
+
+      // ==========================================
+      // UTILITIES
+      // ==========================================
+      const Utils = {
+        sanitize(str) {
+          const d = document.createElement('div');
+          d.textContent = str;
+          return d.innerHTML;
+        },
+        toast(msg, type = 'info') {
+          const c = document.getElementById('toast-container');
+          const t = document.createElement('div');
+          t.className = `toast ${type}`;
+          t.innerHTML = `${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'} <span>${this.sanitize(msg)}</span>`;
+          c.appendChild(t);
+          setTimeout(() => { t.style.opacity = 0; setTimeout(() => t.remove(), 300); }, CONFIG.TOAST_DURATION);
+        },
+        debounce(fn, ms) {
+          let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+        },
+        animateValue(obj, start, end, duration) {
+          let startTimestamp = null;
+          const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            obj.innerHTML = Math.floor(progress * (end - start) + start);
+            if (progress < 1) window.requestAnimationFrame(step);
+          };
+          window.requestAnimationFrame(step);
+        }
+      };
+
+      // ==========================================
+      // ROUTER
+      // ==========================================
+      const Router = {
+        routes: ['home', 'chat', 'learn', 'quiz', 'timeline', 'glossary', 'tools', 'dashboard'],
+        navigate(route) {
+          if (!this.routes.includes(route)) route = 'home';
+
+          // Hide all, show target
+          document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+          document.getElementById('page-' + route).classList.add('active');
+
+          // Update nav links
+          document.querySelectorAll('.nav-item, .mobile-tab').forEach(el => {
+            el.classList.toggle('active', el.getAttribute('data-route') === route);
+          });
+
+          window.scrollTo(0, 0);
+
+          // Page specific init
+          if (route === 'home') HomeModule.triggerAnimations();
+          if (route === 'chat') setTimeout(() => { const c = document.getElementById('chat-messages'); c.scrollTop = c.scrollHeight; }, 100);
+          if (route === 'dashboard') DashboardModule.update();
+        },
+        init() {
+          window.addEventListener('hashchange', () => this.navigate(location.hash.slice(1)));
+          this.navigate(location.hash.slice(1) || 'home');
+        }
+      };
+
+      // ==========================================
+      // MODULES
+      // ==========================================
+
+      const HomeModule = {
+        init() {
+          // Draw SVG Chakra background spokes
+          const svg = document.getElementById('bg-chakra');
+          for (let i = 0; i < 24; i++) {
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", "50"); line.setAttribute("y1", "10");
+            line.setAttribute("x2", "50"); line.setAttribute("y2", "50");
+            line.setAttribute("transform", `rotate(${i * 15} 50 50)`);
+            svg.appendChild(line);
+          }
+
+          // Draw EVM SVG
+          const evm = document.getElementById('evm-svg-container');
+          evm.innerHTML = `
+        <svg viewBox="0 0 400 300" width="100%" height="100%">
+          <rect x="50" y="50" width="120" height="200" fill="#CBD5E0" stroke="#4A5568" stroke-width="4" rx="8"/>
+          <rect x="230" y="80" width="120" height="140" fill="#E2E8F0" stroke="#4A5568" stroke-width="4" rx="8"/>
+          <path d="M170 150 Q 200 200 230 150" fill="none" stroke="#2D3748" stroke-width="4"/>
+          <!-- Buttons -->
+          <circle cx="140" cy="80" r="10" fill="#3182CE"/>
+          <circle cx="140" cy="120" r="10" fill="#3182CE"/>
+          <circle cx="140" cy="160" r="10" fill="#3182CE"/>
+          <circle cx="140" cy="200" r="10" fill="#E53E3E"/> <!-- NOTA -->
+          <!-- Screen -->
+          <rect x="250" y="100" width="80" height="30" fill="#C6F6D5" stroke="#276749"/>
+          <text x="290" y="120" font-family="monospace" font-size="14" text-anchor="middle" fill="#000">READY</text>
+        </svg>
+      `;
+        },
+        triggerAnimations() {
+          document.querySelectorAll('.stat-val').forEach(el => {
+            const target = parseInt(el.getAttribute('data-target'));
+            Utils.animateValue(el, 0, target, 1500);
+          });
+        }
+      };
+
+      const ChatModule = {
+        init() {
+          const hist = AppState.get('chatHistory');
+          if (hist.length > 0) {
+            document.getElementById('chat-messages').innerHTML = '';
+            hist.forEach(m => {
+              const role = m.role === 'model' ? 'ai' : 'user';
+              this.renderMsg(role, m.parts[0].text, false);
+            });
+          }
+
+          const input = document.getElementById('chat-input');
+          input.addEventListener('input', () => {
+            document.getElementById('chat-char-count').textContent = `${input.value.length} / ${CONFIG.MAX_INPUT_CHARS}`;
+          });
+          input.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.send(); }
+          });
+        },
+        renderMsg(role, text, save = true) {
+          const c = document.getElementById('chat-messages');
+          const div = document.createElement('div');
+          div.className = `msg msg--${role}`;
+          if (role === 'ai') {
+            let html = Utils.sanitize(text);
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/\n/g, '<br>');
+            div.innerHTML = html;
+          } else {
+            div.textContent = text;
+          }
+          c.appendChild(div);
+          c.scrollTop = c.scrollHeight;
+
+          if (save) {
+            const h = AppState.get('chatHistory');
+            const geminiRole = role === 'user' ? 'user' : 'model';
+            h.push({ role: geminiRole, parts: [{ text }] });
+            if (h.length > 50) h.shift();
+            AppState.set('chatHistory', h);
+            if (h.length >= 20) AppState.awardBadge('Curious Voter');
+          }
+        },
+        renderError(code, text) {
+          const c = document.getElementById('chat-messages');
+          const div = document.createElement('div');
+          div.className = `msg msg--ai`;
+          div.style.borderLeft = '4px solid #E53E3E';
+          div.innerHTML = `<strong>Error ${code}:</strong> ${text}<br><button class="vs-btn vs-btn--secondary" style="margin-top:10px; padding:5px 10px; font-size:0.8rem" onclick="ChatModule.retryLast()">Retry</button>`;
+          c.appendChild(div);
+          c.scrollTop = c.scrollHeight;
+        },
+        retryLast() {
+          const h = AppState.get('chatHistory');
+          if (h.length > 0 && h[h.length - 1].role === 'user') {
+            const lastMsg = h.pop();
+            AppState.set('chatHistory', h);
+            // Remove error message and user message from DOM
+            const c = document.getElementById('chat-messages');
+            c.removeChild(c.lastChild); // Remove error
+            c.removeChild(c.lastChild); // Remove user message
+            this.sendText(lastMsg.parts[0].text);
+          }
+        },
+        sendText(t) { document.getElementById('chat-input').value = t; this.send(); },
+        async send() {
+          const input = document.getElementById('chat-input');
+          const userInput = input.value.trim();
+          if (!userInput) return;
+
+          const apiKey = CONFIG.API_KEY;
+
+          const btn = document.getElementById('chat-send');
+          btn.disabled = true;
+          input.value = '';
+          this.renderMsg('user', userInput);
+
+          const typing = document.getElementById('chat-typing');
+          typing.classList.add('active');
+          document.getElementById('chat-messages').scrollTop = 9999;
+
+          try {
+            const SYSTEM_INSTRUCTION = `You are VoteSamajh, India's premier nonpartisan 
+  election education AI assistant. Your knowledge covers:
+  - Voter registration: Form 6, Form 8, EPIC card, voters.eci.gov.in, 
+    eligibility (18+, Indian citizen)
+  - Voting process: EVM operation, VVPAT, NOTA, indelible ink, valid ID documents
+  - Election types: Lok Sabha (5yr, FPTP), Rajya Sabha (PR-STV), Vidhan Sabha, 
+    Panchayat, Municipal, By-elections
+  - Election Commission: Article 324, constitutional independence, ECI powers
+  - Legal framework: Representation of the People Act 1950/1951, Articles 324-329
+  - Vote counting: Strong room, EVM unsealing, rounds, Returning Officer, Form 20
+  - Model Code of Conduct: triggers, restrictions, cVIGIL app, helpline 1950
+  - Google Services: Always suggest Google Maps for booth location, 
+    Google Calendar for election dates, Google Translate for regional languages,
+    Google Search with site:eci.gov.in operator for verification
+  
+  Rules:
+  - NEVER express political preference for any party, candidate, or ideology
+  - NEVER mention politicians by name in any evaluative context
+  - Always cite official sources: eci.gov.in, voters.eci.gov.in, india.gov.in
+  - Format responses with numbered steps for processes
+  - Proactively suggest Google tools where relevant
+  - End every response with one follow-up question or suggestion
+  - Keep responses clear, under 300 words unless depth is needed
+  - Use simple English (Grade 7 level) with Hindi terms in parentheses naturally`;
+
+            const history = AppState.get('chatHistory');
+
+            const response = await fetch(
+              `${CONFIG.API_URL}?key=${apiKey}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+                  contents: history,
+                  generationConfig: { maxOutputTokens: 1000, temperature: 0.7, topP: 0.9 },
+                  safetySettings: [
+                    { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
+                    { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
+                    { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_MEDIUM_AND_ABOVE" }
+                  ]
+                })
+              }
+            );
+
+            if (!response.ok) {
+              const status = response.status;
+              if (status === 400) throw new Error("400:Invalid request. Please try rephrasing your question.");
+              if (status === 403) throw new Error("403:Invalid API key. Please check your key at aistudio.google.com");
+              if (status === 429) {
+                btn.disabled = true;
+                setTimeout(() => btn.disabled = false, 60000);
+                throw new Error("429:Too many requests. Please wait 60 seconds and try again.");
+              }
+              if (status === 500) throw new Error("500:Gemini is temporarily unavailable. Please try again in a moment.");
+
+              const err = await response.json();
+              throw new Error(`API Error ${status}: ${err.error?.message}`);
+            }
+
+            const data = await response.json();
+            const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!text) throw new Error("500:Empty response from Gemini");
+
+            this.renderMsg('ai', text);
+          } catch (e) {
+            let code = "Error";
+            let msgText = e.message;
+            if (e.message.includes(':')) {
+              const parts = e.message.split(':');
+              code = parts[0];
+              msgText = parts.slice(1).join(':');
+            }
+            this.renderError(code, msgText);
+          } finally {
+            typing.classList.remove('active');
+            if (!btn.disabled) {
+              setTimeout(() => btn.disabled = false, CONFIG.RATE_LIMIT_MS);
+            }
+          }
+        },
+        clear() {
+          if (confirm('Clear history?')) {
+            AppState.set('chatHistory', []);
+            document.getElementById('chat-messages').innerHTML = '<div class="msg msg--ai">History cleared.</div>';
+          }
+        }
+      };
+
+      
+const LearnData = [
+  {
+    id: 0,
+    title: "📋 Voter Registration",
+    steps: [
+      {
+        title: "🗳️ What is Voter Registration?",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🗳️ What is Voter Registration?</h2>
+          <p>Voter registration is the process of adding your name to the Electoral Roll — the official list of citizens eligible to vote in a particular constituency. In India, you cannot vote in any election — Lok Sabha, Vidhan Sabha, or local body — unless your name appears on this list.</p>
+          <p>The Electoral Roll is maintained and updated by the Election Commission of India (ECI) and is specific to your residential constituency. Every constituency has its own roll, and you can only be registered in one constituency at a time.</p>
+          <p>The registration process is completely free of cost and can be done entirely online through the National Voters' Service Portal.</p>
+          
+          <div style="border-left: 4px solid var(--saffron); background: var(--navy-light); padding: 1.5rem; border-radius: 8px; margin: 2rem 0;">
+            <h3 style="margin-top:0">📌 KEY FACTS ABOUT VOTER REGISTRATION</h3>
+            <ul style="list-style-type:none; padding-left:0; margin-bottom:0; display:flex; flex-direction:column; gap:0.5rem">
+              <li>• <strong>Governed by:</strong> Representation of People Act, 1950</li>
+              <li>• <strong>Maintained by:</strong> Election Commission of India (ECI)</li>
+              <li>• <strong>Updated:</strong> Continuously + Special Summary Revision</li>
+              <li>• <strong>Portal:</strong> <a href="https://voters.eci.gov.in" target="_blank" style="color:var(--saffron)">voters.eci.gov.in</a></li>
+              <li>• <strong>Helpline:</strong> 1950</li>
+              <li>• <strong>Cost:</strong> Completely FREE</li>
+            </ul>
+          </div>
+          
+          <h3>Why It Matters</h3>
+          <p>Without registration, you cannot vote — even if you are an Indian citizen aged 18 or above. Registration also gives you your EPIC (Electors Photo Identity Card), India's official Voter ID card.</p>
+        `
+      },
+      {
+        title: "✅ Eligibility Checker",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">✅ Eligibility Checker</h2>
+          <p>To register as a voter in India, you must meet all three conditions below. Use the interactive checker to find out if you qualify.</p>
+          
+          <div style="display:flex; flex-direction:column; gap:1rem; margin-top:2rem">
+            <div class="vs-card" style="padding:1rem; display:flex; gap:1rem; align-items:center">
+              <div style="font-size:2rem">🇮🇳</div>
+              <div>
+                <h3 style="margin:0">Indian Citizen</h3>
+                <p style="margin:0; font-size:0.9rem; color:var(--muted)">You must be a citizen of India. Non-resident Indians (NRIs) with a valid Indian passport can register under a special NRI voter category using Form 6A.</p>
+              </div>
+            </div>
+            
+            <div class="vs-card" style="padding:1rem; display:flex; gap:1rem; align-items:center">
+              <div style="font-size:2rem">🎂</div>
+              <div style="flex:1">
+                <h3 style="margin:0">18 Years or Older</h3>
+                <p style="margin:0; font-size:0.9rem; color:var(--muted)">You must have completed 18 years of age on or before January 1 of the year the Electoral Roll is being revised. This date is called the 'qualifying date'.</p>
+                <div style="margin-top:1rem; display:flex; gap:1rem; align-items:center">
+                  <input type="date" id="age-check-input" class="vs-input" style="width:200px" onchange="LearnModule.checkAge()">
+                  <div id="age-check-result" style="font-weight:bold"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="vs-card" style="padding:1rem; display:flex; gap:1rem; align-items:center">
+              <div style="font-size:2rem">🏠</div>
+              <div>
+                <h3 style="margin:0">Ordinary Resident of the Constituency</h3>
+                <p style="margin:0; font-size:0.9rem; color:var(--muted)">You must be an ordinary resident of the constituency where you want to register. This means the place where you normally live — your permanent or long-term address. You can only register in ONE constituency even if you own property in multiple places.</p>
+              </div>
+            </div>
+          </div>
+          
+          <h3 style="margin-top:3rem">Special Categories</h3>
+          <details style="background:var(--navy-light); padding:1rem; border-radius:8px; margin-bottom:0.5rem; cursor:pointer">
+            <summary style="font-weight:bold; color:var(--saffron)">▶ Can students living in hostels register?</summary>
+            <p style="margin-top:1rem; margin-bottom:0">Yes. Students can register either at their home address or their current place of study. They must choose one and cannot register in both.</p>
+          </details>
+          <details style="background:var(--navy-light); padding:1rem; border-radius:8px; margin-bottom:0.5rem; cursor:pointer">
+            <summary style="font-weight:bold; color:var(--saffron)">▶ Can NRIs (Non-Resident Indians) register?</summary>
+            <p style="margin-top:1rem; margin-bottom:0">Yes. NRIs holding a valid Indian passport who have not acquired citizenship of another country can register as overseas voters using Form 6A. They vote only in their home constituency.</p>
+          </details>
+          <details style="background:var(--navy-light); padding:1rem; border-radius:8px; margin-bottom:0.5rem; cursor:pointer">
+            <summary style="font-weight:bold; color:var(--saffron)">▶ Can homeless persons register?</summary>
+            <p style="margin-top:1rem; margin-bottom:0">Yes. The ECI allows persons without a fixed address to register using the location where they ordinarily live as their address.</p>
+          </details>
+          <details style="background:var(--navy-light); padding:1rem; border-radius:8px; margin-bottom:0.5rem; cursor:pointer">
+            <summary style="font-weight:bold; color:var(--saffron)">▶ What disqualifies someone from registering?</summary>
+            <p style="margin-top:1rem; margin-bottom:0">You cannot register if: you are not a citizen of India, you have been declared of unsound mind by a court, you have been disqualified under any law relating to corrupt practices or election offences.</p>
+          </details>
+        `
+      },
+      {
+        title: "📋 Step-by-Step: Register Online",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">📋 Step-by-Step: Register Online (Form 6)</h2>
+          
+          <div style="display:flex; flex-direction:column; gap:1.5rem; margin-top:2rem">
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="background:var(--saffron); color:var(--navy); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0">1</div>
+              <div>
+                <h3 style="margin-top:0; margin-bottom:0.25rem">🌐 Visit voters.eci.gov.in</h3>
+                <p style="margin:0; color:var(--muted)">Open the National Voters' Service Portal on any browser. The portal works on mobile, tablet, and desktop.</p>
+              </div>
+            </div>
+            
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="background:var(--saffron); color:var(--navy); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0">2</div>
+              <div>
+                <h3 style="margin-top:0; margin-bottom:0.25rem">👤 Click "New Registration"</h3>
+                <p style="margin:0; color:var(--muted)">On the homepage, click the 'Register as New Voter' option. This will open Form 6 — the application for inclusion in the electoral roll.</p>
+              </div>
+            </div>
+            
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="background:var(--saffron); color:var(--navy); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0">3</div>
+              <div>
+                <h3 style="margin-top:0; margin-bottom:0.25rem">📍 Select Your State & District</h3>
+                <p style="margin:0; color:var(--muted)">Choose your state from the dropdown, then your district, then your Assembly Constituency. Make sure this matches your current residential address.</p>
+              </div>
+            </div>
+            
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="background:var(--saffron); color:var(--navy); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0">4</div>
+              <div>
+                <h3 style="margin-top:0; margin-bottom:0.25rem">📝 Fill Your Personal Details</h3>
+                <p style="margin:0; color:var(--muted)">Enter: Full name (as in Aadhaar/passport), date of birth, gender, father's/mother's/spouse's name, your complete residential address, and mobile number for OTP verification.</p>
+              </div>
+            </div>
+            
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="background:var(--saffron); color:var(--navy); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0">5</div>
+              <div>
+                <h3 style="margin-top:0; margin-bottom:0.25rem">📎 Upload Documents</h3>
+                <p style="margin:0; color:var(--muted)">Upload scanned copies or clear photos of one age proof document, one address proof document, and one recent passport-size photograph.</p>
+              </div>
+            </div>
+            
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="background:var(--saffron); color:var(--navy); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0">6</div>
+              <div>
+                <h3 style="margin-top:0; margin-bottom:0.25rem">✍️ Submit & Get Reference Number</h3>
+                <p style="margin:0; color:var(--muted)">Submit the form. You will receive a Reference ID via SMS and email. Save this — you will need it to track your application status.</p>
+              </div>
+            </div>
+            
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="background:var(--saffron); color:var(--navy); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0">7</div>
+              <div>
+                <h3 style="margin-top:0; margin-bottom:0.25rem">🔍 Track Your Application</h3>
+                <p style="margin:0; color:var(--muted)">Visit voters.eci.gov.in → Track Application Status → Enter your Reference ID. Your application will be verified by the Booth Level Officer (BLO) who may visit your address.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div style="border: 1px solid var(--border); background: var(--navy-light); padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+            <h3 style="margin-top:0; color:var(--saffron)">📍 Prefer to register offline?</h3>
+            <p style="margin-bottom:0">Visit your nearest Voter Registration Centre (usually at your local government office or school). Collect Form 6, fill it manually, attach self-attested copies of documents, and submit. You can also submit to your Booth Level Officer (BLO) directly.</p>
+          </div>
+        `
+      },
+      {
+        title: "📎 Documents Required",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">📎 Documents You Need</h2>
+          <p>You need three types of documents to register: proof of age, proof of address, and a passport-size photograph. Below is the complete list of documents accepted by ECI for each category.</p>
+          
+          <div class="grid-2" style="margin-top:2rem">
+            <div class="vs-card">
+              <h3 style="margin-top:0">🎂 Proof of Age — Any ONE of these:</h3>
+              <ul style="list-style-type:none; padding-left:0; margin-bottom:0; display:flex; flex-direction:column; gap:0.5rem">
+                <li>✅ Aadhaar Card (with DOB)</li>
+                <li>✅ Birth Certificate</li>
+                <li>✅ Class 10 Mark Sheet</li>
+                <li>✅ Passport</li>
+                <li>✅ PAN Card</li>
+                <li>✅ Driving Licence</li>
+              </ul>
+            </div>
+            
+            <div class="vs-card">
+              <h3 style="margin-top:0">🏠 Proof of Residence — Any ONE of these:</h3>
+              <ul style="list-style-type:none; padding-left:0; margin-bottom:0; display:flex; flex-direction:column; gap:0.5rem">
+                <li>✅ Aadhaar Card (current address)</li>
+                <li>✅ Bank/Post Office Passbook</li>
+                <li>✅ Utility Bill (Electricity/Water/Gas)</li>
+                <li>✅ Ration Card</li>
+                <li>✅ Registered Rent Agreement</li>
+                <li>✅ Passport / Driving Licence</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div style="background: rgba(255,153,51,0.1); border-left: 4px solid var(--saffron); padding: 1.5rem; border-radius: 4px; margin-top: 2rem;">
+            <h3 style="margin-top:0; color:var(--saffron)">📸 Photograph Requirements:</h3>
+            <ul style="margin-bottom:0; padding-left:1.5rem">
+              <li>Recent (taken within 6 months)</li>
+              <li>Passport-size (35mm x 45mm)</li>
+              <li>Plain white or light background</li>
+              <li>Clear face, no sunglasses, no cap</li>
+              <li>Same photo will appear on your EPIC card</li>
+            </ul>
+          </div>
+          
+          <div style="border: 1px solid #E53E3E; background: rgba(229,62,62,0.1); border-left: 4px solid #E53E3E; padding: 1.5rem; border-radius: 4px; margin-top: 1rem;">
+            <h3 style="margin-top:0; color:#E53E3E">⚠️ Important:</h3>
+            <p style="margin-bottom:0">Documents must be self-attested (sign across your photo on each photocopy). Originals are not submitted — only copies.</p>
+          </div>
+        `
+      },
+      {
+        title: "✏️ Update Details",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">✏️ Already Registered? Update Your Details</h2>
+          <p>If your name is already on the electoral roll but you need to make changes — update your address, correct a spelling mistake, or update your photo — here are the forms you need.</p>
+          
+          <div style="overflow-x:auto; margin-top:2rem; margin-bottom:2rem">
+            <table class="vs-table">
+              <tr>
+                <th>Situation</th>
+                <th>Form</th>
+                <th>Where to Submit</th>
+              </tr>
+              <tr>
+                <td>New voter registration</td>
+                <td><strong>Form 6</strong></td>
+                <td>voters.eci.gov.in or BLO</td>
+              </tr>
+              <tr>
+                <td>Register as overseas voter</td>
+                <td><strong>Form 6A</strong></td>
+                <td>voters.eci.gov.in</td>
+              </tr>
+              <tr>
+                <td>Shift from another constituency</td>
+                <td><strong>Form 6</strong></td>
+                <td>voters.eci.gov.in</td>
+              </tr>
+              <tr>
+                <td>Correct name / DOB / photo</td>
+                <td><strong>Form 8</strong></td>
+                <td>voters.eci.gov.in or BLO</td>
+              </tr>
+              <tr>
+                <td>Change address within same constituency</td>
+                <td><strong>Form 8A</strong></td>
+                <td>voters.eci.gov.in or BLO</td>
+              </tr>
+              <tr>
+                <td>Delete a duplicate entry</td>
+                <td><strong>Form 7</strong></td>
+                <td>voters.eci.gov.in</td>
+              </tr>
+            </table>
+          </div>
+          
+          <div class="vs-card">
+            <h3 style="margin-top:0; color:var(--saffron)">🔗 Link Aadhaar with Voter ID</h3>
+            <p>The ECI encourages (not mandatory) linking your Aadhaar with your voter registration to eliminate duplicate entries.</p>
+            <p style="margin-bottom:0"><strong>How to link:</strong> voters.eci.gov.in → Search Your Name → Link Aadhaar → Enter Aadhaar number → OTP verification</p>
+          </div>
+        `
+      },
+      {
+        title: "🪪 Your EPIC Card",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🪪 Understanding Your EPIC Card</h2>
+          
+          <div style="max-width: 450px; margin: 2rem auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.5); color: #333; font-family: sans-serif;">
+            <div style="background: #111F38; color: white; padding: 10px; text-align: center; font-weight: bold; font-size: 14px; border-bottom: 4px solid var(--saffron);">
+              ELECTION COMMISSION OF INDIA
+            </div>
+            <div style="padding: 15px; display: flex; gap: 15px;">
+              <div style="width: 100px; height: 120px; background: #e0e0e0; border: 2px solid #ccc; display: flex; align-items: center; justify-content: center; color: #888; font-size: 12px; text-align: center;">
+                Photo
+              </div>
+              <div style="flex: 1; font-size: 12px; line-height: 1.5;">
+                <div style="margin-bottom: 5px;"><strong>Elector's Name:</strong> Bharat Kumar</div>
+                <div style="margin-bottom: 5px;"><strong>Father's Name:</strong> Ram Kumar</div>
+                <div style="margin-bottom: 5px;"><strong>DOB:</strong> 15-08-1995</div>
+                <div style="margin-bottom: 5px;"><strong>Sex:</strong> Male</div>
+              </div>
+            </div>
+            <div style="text-align: center; padding: 10px; border-top: 1px solid #eee;">
+              <div style="font-weight: 900; font-size: 18px; letter-spacing: 2px;">VOTER ID CARD</div>
+              <div style="font-family: monospace; font-size: 16px; margin-top: 5px;">ABC1234567</div>
+            </div>
+          </div>
+          
+          <h3>What is EPIC?</h3>
+          <p>EPIC stands for Electors Photo Identity Card. It is India's official Voter ID card issued by the Election Commission of India. Your EPIC number is a unique 10-character identifier that links you to your entry in the Electoral Roll.</p>
+          
+          <h3>Do I need EPIC to vote?</h3>
+          <p>EPIC is the primary ID for voting, but it is NOT the only one. The ECI accepts 12 alternative photo ID documents at polling booths. However, having an EPIC card is strongly recommended.</p>
+          
+          <div class="grid-2" style="margin-top:2rem">
+            <div class="vs-card">
+              <h3 style="margin-top:0">📥 How to get your EPIC:</h3>
+              <ul style="padding-left:1.5rem; margin-bottom:0">
+                <li><strong>Physical card:</strong> Delivered by your BLO after registration is verified</li>
+                <li><strong>e-EPIC (Digital):</strong> Download instantly from voters.eci.gov.in → Download e-EPIC</li>
+              </ul>
+            </div>
+            <div class="vs-card">
+              <h3 style="margin-top:0">🔍 Lost your EPIC?</h3>
+              <ol style="padding-left:1.5rem; margin-bottom:0">
+                <li>Download e-EPIC online immediately</li>
+                <li>For physical replacement, visit ERO office with FIR copy</li>
+                <li>Fill Form 002 and pay nominal fee</li>
+              </ol>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "🔍 Check Electoral Roll",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🔍 How to Check If You're Registered</h2>
+          
+          <div class="grid-3" style="margin-top:2rem; margin-bottom:3rem">
+            <div class="vs-card">
+              <h3 style="margin-top:0">🌐 Online via ECI Portal</h3>
+              <ol style="padding-left:1.5rem; margin-bottom:0; font-size:0.9rem; color:var(--muted)">
+                <li style="margin-bottom:0.5rem">Go to electoralsearch.eci.gov.in</li>
+                <li style="margin-bottom:0.5rem">Search by EPIC number OR by personal details</li>
+                <li style="margin-bottom:0.5rem">View your entry</li>
+                <li>Download your voter slip</li>
+              </ol>
+            </div>
+            
+            <div class="vs-card">
+              <h3 style="margin-top:0">📱 Via Voter Helpline App</h3>
+              <ol style="padding-left:1.5rem; margin-bottom:0; font-size:0.9rem; color:var(--muted)">
+                <li style="margin-bottom:0.5rem">Download "Voter Helpline" app</li>
+                <li style="margin-bottom:0.5rem">Enter name or EPIC</li>
+                <li style="margin-bottom:0.5rem">View full entry</li>
+                <li>Get booth & BLO contact</li>
+              </ol>
+            </div>
+            
+            <div class="vs-card">
+              <h3 style="margin-top:0">📞 Via Helpline</h3>
+              <p style="font-size:0.9rem; color:var(--muted)">Call <strong>1950</strong> (National Voter Helpline).</p>
+              <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0">Available in multiple Indian languages. Give your name and address — they will confirm your registration status.</p>
+            </div>
+          </div>
+          
+          <div style="background:var(--navy-light); padding:1.5rem; border-radius:8px; border:1px solid var(--border)">
+            <h3 style="margin-top:0; color:var(--saffron)">What to check:</h3>
+            <div class="grid-2">
+              <ul style="list-style-type:none; padding-left:0; margin-bottom:0; display:flex; flex-direction:column; gap:0.5rem">
+                <li>☐ Full name spelled correctly</li>
+                <li>☐ Father's/Mother's/Spouse's name correct</li>
+                <li>☐ Date of birth correct</li>
+              </ul>
+              <ul style="list-style-type:none; padding-left:0; margin-bottom:0; display:flex; flex-direction:column; gap:0.5rem">
+                <li>☐ Address is your current address</li>
+                <li>☐ Photo is recent and clear</li>
+                <li>☐ Polling booth is near your address</li>
+              </ul>
+            </div>
+            <p style="margin-top:1rem; margin-bottom:0; color:var(--muted)">If anything is wrong → Use Form 8 to correct it.</p>
+          </div>
+        `
+      },
+      {
+        title: "📅 Registration Calendar",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">📅 When Can You Register?</h2>
+          <p>You can apply to register as a voter at any time of the year. However, there are specific periods called 'Special Summary Revision' when the ECI actively updates the electoral rolls.</p>
+          
+          <div class="timeline" style="margin-top:3rem; margin-bottom:3rem">
+            <div class="tl-item">
+              <div class="tl-dot">📍</div>
+              <div class="tl-content">
+                <div class="tl-date">Throughout the Year</div>
+                <h3 style="margin-top:0">Continuous Updating</h3>
+                <p style="margin-bottom:0; color:var(--muted)">You can submit Form 6 at any time via voters.eci.gov.in. Applications are processed continuously by your ERO.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">📍</div>
+              <div class="tl-content">
+                <div class="tl-date">October – November (Annual)</div>
+                <h3 style="margin-top:0">Special Summary Revision</h3>
+                <p style="margin-bottom:0; color:var(--muted)">The ECI announces the draft electoral roll. This is the best time to register, correct errors, or delete duplicate entries.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">📍</div>
+              <div class="tl-content">
+                <div class="tl-date">January 1</div>
+                <h3 style="margin-top:0">Qualifying Date</h3>
+                <p style="margin-bottom:0; color:var(--muted)">The electoral roll is finalized using January 1 as the qualifying date. You must be 18 on or before this date to be included.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">📍</div>
+              <div class="tl-content">
+                <div class="tl-date">Before Election Announcement</div>
+                <h3 style="margin-top:0">Roll Freeze</h3>
+                <p style="margin-bottom:0; color:var(--muted)">Once an election is announced and the Model Code of Conduct begins, the electoral roll for that election is frozen.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div style="border: 1px solid #E53E3E; background: rgba(229,62,62,0.1); border-left: 4px solid #E53E3E; padding: 1.5rem; border-radius: 4px; margin-bottom: 2rem;">
+            <h3 style="margin-top:0; color:#E53E3E">⚠️ Do not wait!</h3>
+            <p style="margin-bottom:0">Do not wait until elections are announced to register! Once the MCC kicks in, your registration will only be valid for the NEXT election.</p>
+          </div>
+          
+          <a href="https://calendar.google.com/calendar/r/eventedit?text=Check+Voter+Registration+%E2%80%94+Special+Summary+Revision&recurrence=RRULE:FREQ=YEARLY&dates=20241015/20241016" target="_blank" class="vs-btn vs-btn--primary">📅 Add Annual Google Calendar Reminder →</a>
+        `
+      }
+    ]
+  },
+  {
+    id: 1,
+    title: "🗳️ How to Vote on Polling Day",
+    steps: [
+      {
+        title: "📋 Before Polling Day",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">📋 Prepare Before Polling Day</h2>
+          <p>Voting in India is straightforward once you know what to do. Preparation the day before makes the experience smooth and fast.</p>
+          
+          <div class="vs-card" style="margin-top:2rem; margin-bottom:2rem">
+            <h3 style="margin-top:0; color:var(--saffron)">The Night Before:</h3>
+            <ul style="list-style-type:none; padding-left:0; margin-bottom:0; display:flex; flex-direction:column; gap:0.5rem">
+              <li><input type="checkbox" style="accent-color:var(--saffron)"> Confirm your name is on the electoral roll</li>
+              <li><input type="checkbox" style="accent-color:var(--saffron)"> Note your Booth Number and Part Number</li>
+              <li><input type="checkbox" style="accent-color:var(--saffron)"> Find your polling station address</li>
+              <li><input type="checkbox" style="accent-color:var(--saffron)"> Check polling station on Google Maps</li>
+              <li><input type="checkbox" style="accent-color:var(--saffron)"> Keep your valid photo ID ready (EPIC or alternate)</li>
+              <li><input type="checkbox" style="accent-color:var(--saffron)"> Check polling hours (usually 7 AM to 6 PM)</li>
+            </ul>
+          </div>
+          
+          <div class="vs-card" style="margin-bottom:2rem">
+            <h3 style="margin-top:0; color:var(--saffron)">On Polling Day Morning:</h3>
+            <ul style="list-style-type:none; padding-left:0; margin-bottom:0; display:flex; flex-direction:column; gap:0.5rem">
+              <li><input type="checkbox" style="accent-color:var(--saffron)"> Carry your valid photo ID</li>
+              <li><input type="checkbox" style="accent-color:var(--saffron)"> Wear comfortable clothing</li>
+              <li><input type="checkbox" style="accent-color:var(--saffron)"> Carry water</li>
+              <li><input type="checkbox" style="accent-color:var(--saffron)"> Do NOT wear any party symbols or colors</li>
+            </ul>
+          </div>
+          
+          <a href="https://maps.google.com?q=polling+booth+near+me" target="_blank" class="vs-btn vs-btn--primary" style="width:100%">📍 Find Polling Booth on Google Maps →</a>
+        `
+      },
+      {
+        title: "🪪 Valid ID to Vote",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🪪 Valid Identity Documents</h2>
+          <p>You must carry at least one of the following photo ID documents to vote. The EPIC (Voter ID card) is the primary document, but the ECI accepts 11 additional alternatives.</p>
+          
+          <div style="border: 2px solid var(--saffron); background: rgba(255,153,51,0.1); padding: 1.5rem; border-radius: 8px; margin-top: 2rem; margin-bottom: 2rem; text-align:center">
+            <h3 style="margin-top:0; color:var(--saffron)">🥇 PRIMARY: EPIC Card (Voter ID)</h3>
+            <p style="margin-bottom:0">Your Electors Photo Identity Card is the easiest and most recognized document. Digital e-EPIC on your phone is also accepted.</p>
+          </div>
+          
+          <h3>Other Accepted Documents:</h3>
+          <div class="grid-3" style="margin-bottom:2rem">
+            <div class="vs-card" style="padding:1rem; text-align:center">🆔 Aadhaar Card</div>
+            <div class="vs-card" style="padding:1rem; text-align:center">🚗 Driving Licence</div>
+            <div class="vs-card" style="padding:1rem; text-align:center">✈️ Passport</div>
+            <div class="vs-card" style="padding:1rem; text-align:center">📋 PAN Card</div>
+            <div class="vs-card" style="padding:1rem; text-align:center">🏦 Passbook with photo</div>
+            <div class="vs-card" style="padding:1rem; text-align:center">💼 MNREGA Job Card</div>
+            <div class="vs-card" style="padding:1rem; text-align:center">🏥 Health Smart Card</div>
+            <div class="vs-card" style="padding:1rem; text-align:center">👴 Pension Document</div>
+            <div class="vs-card" style="padding:1rem; text-align:center">🏛️ Govt Official ID</div>
+          </div>
+          
+          <div style="border: 1px solid #E53E3E; background: rgba(229,62,62,0.1); border-left: 4px solid #E53E3E; padding: 1.5rem; border-radius: 4px;">
+            <h3 style="margin-top:0; color:#E53E3E">⚠️ Important Rule:</h3>
+            <p style="margin-bottom:0">The document you carry must have your photograph. Documents without a photo are NOT accepted.</p>
+          </div>
+        `
+      },
+      {
+        title: "🏫 At the Polling Station",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🏫 What Happens Inside</h2>
+          <p>A polling station is usually set up in a school, community hall, or government building. Here is exactly what happens from the moment you arrive.</p>
+          
+          <div style="display:flex; flex-direction:column; gap:1.5rem; margin-top:2rem; margin-bottom:3rem">
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="font-size:1.5rem; flex-shrink:0">🚶</div>
+              <div><h3 style="margin:0">1. Join the Queue</h3><p style="margin:0; color:var(--muted)">Separate queues for men and women. Senior citizens (80+) and PwD voters get priority access.</p></div>
+            </div>
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="font-size:1.5rem; flex-shrink:0">🔍</div>
+              <div><h3 style="margin:0">2. First Polling Officer</h3><p style="margin:0; color:var(--muted)">Checks your name on the Electoral Roll. Show your ID document here.</p></div>
+            </div>
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="font-size:1.5rem; flex-shrink:0">✍️</div>
+              <div><h3 style="margin:0">3. Second Polling Officer</h3><p style="margin:0; color:var(--muted)">Sign or put your thumb impression in the Voter Register. This is the official record.</p></div>
+            </div>
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="font-size:1.5rem; flex-shrink:0">🖊️</div>
+              <div><h3 style="margin:0">4. Third Polling Officer</h3><p style="margin:0; color:var(--muted)">Applies indelible ink (Lal Batti) on your LEFT INDEX FINGER.</p></div>
+            </div>
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="font-size:1.5rem; flex-shrink:0">🗳️</div>
+              <div><h3 style="margin:0">5. Vote on the EVM</h3><p style="margin:0; color:var(--muted)">Enter voting compartment. Press blue button next to candidate. Listen for beep.</p></div>
+            </div>
+            <div style="display:flex; gap:1rem; align-items:flex-start">
+              <div style="font-size:1.5rem; flex-shrink:0">👁️</div>
+              <div><h3 style="margin:0">6. VVPAT Verification</h3><p style="margin:0; color:var(--muted)">Check the printed slip through the glass window for 7 seconds.</p></div>
+            </div>
+          </div>
+          
+          <div class="vs-card">
+            <h3 style="margin-top:0; color:var(--saffron)">📜 Know Your Rights:</h3>
+            <ul style="padding-left:1.5rem; margin-bottom:0; font-size:0.9rem; color:var(--muted)">
+              <li>You have the right to vote in secret</li>
+              <li>If an EVM malfunctions, request the Presiding Officer to fix it</li>
+              <li>If you make a mistake before pressing the button, tell the officer for a Tender Ballot</li>
+              <li>Photography is strictly prohibited</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        title: "⚡ EVM Simulator",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">⚡ How to Use the EVM</h2>
+          <p>The Electronic Voting Machine consists of two units: the Control Unit (operated by the officer) and the Ballot Unit (used by you in the compartment).</p>
+          
+          <div class="evm-sim" style="margin-top:2rem">
+            <div class="evm-bu">
+              <div class="evm-row">
+                <span>01 | Candidate A | 🌸</span>
+                <div style="display:flex; align-items:center">
+                  <button class="evm-btn" onclick="LearnModule.castVote('Candidate A')"></button>
+                  <div class="evm-lamp"></div>
+                </div>
+              </div>
+              <div class="evm-row">
+                <span>02 | Candidate B | ⭐</span>
+                <div style="display:flex; align-items:center">
+                  <button class="evm-btn" onclick="LearnModule.castVote('Candidate B')"></button>
+                  <div class="evm-lamp"></div>
+                </div>
+              </div>
+              <div class="evm-row">
+                <span>03 | Candidate C | 🌿</span>
+                <div style="display:flex; align-items:center">
+                  <button class="evm-btn" onclick="LearnModule.castVote('Candidate C')"></button>
+                  <div class="evm-lamp"></div>
+                </div>
+              </div>
+              <div class="evm-row" style="margin-top:20px; border-top:2px solid #A0AEC0">
+                <span>NOTA | None of the Above | ❌</span>
+                <div style="display:flex; align-items:center">
+                  <button class="evm-btn" onclick="LearnModule.castVote('NOTA')"></button>
+                  <div class="evm-lamp"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="evm-cu">
+              <div class="evm-display" id="evm-lcd">READY</div>
+              <button class="vs-btn vs-btn--secondary" style="width:100%; font-size:0.8rem; padding:5px" onclick="document.getElementById('evm-lcd').textContent='READY'; document.querySelectorAll('.evm-lamp').forEach(l=>l.classList.remove('on')); document.getElementById('vvpat-slip').classList.remove('show'); document.getElementById('vvpat-container').style.display='none';">Reset Demo</button>
+              
+              <div id="vvpat-container" class="vvpat-box" style="margin-top:20px; width:150px; height:120px; background:#333; border:3px solid #111; overflow:hidden; position:relative; display:none">
+                <div id="vvpat-slip" class="vvpat-slip" style="width:130px; left:10px; padding:5px; background:white; font-size:10px; font-family:monospace; font-weight:bold; color:black; text-align:center;">
+                  ECI<br><span id="vvpat-name">NAME</span><br>VOTED
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div style="margin-top:2rem">
+            <h3>Instructions:</h3>
+            <ol style="padding-left:1.5rem; color:var(--muted)">
+              <li>Press the blue button next to your chosen candidate above.</li>
+              <li>Notice the red lamp light up confirming your selection.</li>
+              <li>Watch the Control Unit display switch to "VOTED".</li>
+              <li>Observe the VVPAT slip appear for 7 seconds.</li>
+            </ol>
+          </div>
+        `
+      },
+      {
+        title: "🧾 Understanding VVPAT",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🧾 What is VVPAT?</h2>
+          <p>VVPAT stands for Voter Verifiable Paper Audit Trail. It is a transparent box attached to the EVM that prints a paper slip showing which candidate you just voted for. This slip is visible through a glass window for exactly 7 seconds before it automatically falls into a sealed compartment below.</p>
+          
+          <div class="grid-2" style="margin-top:2rem; margin-bottom:2rem">
+            <div class="vs-card">
+              <h3 style="margin-top:0">📌 Key Facts:</h3>
+              <ul style="padding-left:1.5rem; margin-bottom:0; font-size:0.9rem; color:var(--muted)">
+                <li><strong>7 seconds:</strong> Duration the slip is visible</li>
+                <li><strong>Sealed:</strong> Slip falls into a sealed box</li>
+                <li><strong>Audit:</strong> 5 random booths' slips are manually counted per constituency</li>
+                <li><strong>No Photos:</strong> Taking a photo of the slip is illegal</li>
+              </ul>
+            </div>
+            
+            <div class="vs-card">
+              <h3 style="margin-top:0">⚖️ EVM vs Paper Ballot</h3>
+              <ul style="padding-left:1.5rem; margin-bottom:0; font-size:0.9rem; color:var(--muted)">
+                <li>EVM provides instant results, paper takes days.</li>
+                <li>EVM eliminates invalid/rejected votes.</li>
+                <li>VVPAT adds the verifiability of paper back to the electronic system.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "🚫 What is NOTA?",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🚫 Understanding NOTA</h2>
+          <p>NOTA — None of the Above — is an option on the EVM that allows you to formally register your dissatisfaction with ALL candidates in your constituency without abstaining from voting.</p>
+          
+          <div style="border: 1px solid var(--saffron); background: var(--navy-light); padding: 1.5rem; border-radius: 8px; margin-top: 2rem; margin-bottom: 2rem">
+            <h3 style="margin-top:0; color:var(--saffron)">⚠️ The Legal Effect of NOTA:</h3>
+            <p>Your NOTA vote IS counted and appears in official results. However, under current Indian law:</p>
+            <ul style="padding-left:1.5rem; margin-bottom:0">
+              <li>Even if NOTA gets the most votes, the candidate with the highest votes among actual candidates wins.</li>
+              <li>NOTA does NOT trigger a re-election.</li>
+              <li>NOTA does NOT disqualify any candidate.</li>
+            </ul>
+          </div>
+          
+          <p>NOTA's power is symbolic — it sends a message to political parties that voters are unhappy with their candidate choices, but it does not change the election outcome mathematically.</p>
+        `
+      },
+      {
+        title: "♿ Special Provisions",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">♿ Voting for Everyone</h2>
+          <p>The Election Commission of India has made special provisions to ensure that every eligible voter can exercise their vote.</p>
+          
+          <div class="grid-2" style="margin-top:2rem">
+            <div class="vs-card">
+              <h3 style="margin-top:0">🧓 Senior Citizens (80+)</h3>
+              <ul style="padding-left:1.5rem; margin-bottom:0; font-size:0.9rem; color:var(--muted)">
+                <li><strong>Postal Ballot:</strong> Vote from home by mail</li>
+                <li><strong>Home Voting:</strong> ECI team visits home with EVM (pilot areas)</li>
+                <li><strong>Priority Queue:</strong> Direct entry at polling station</li>
+              </ul>
+            </div>
+            
+            <div class="vs-card">
+              <h3 style="margin-top:0">♿ Persons with Disabilities</h3>
+              <ul style="padding-left:1.5rem; margin-bottom:0; font-size:0.9rem; color:var(--muted)">
+                <li><strong>Braille EVMs:</strong> Available in select constituencies</li>
+                <li><strong>Companion:</strong> May bring an assistant (18+) into compartment</li>
+                <li><strong>Wheelchair Access:</strong> Ramps at all stations</li>
+              </ul>
+            </div>
+            
+            <div class="vs-card" style="grid-column: 1 / -1">
+              <h3 style="margin-top:0">📮 Postal Ballots</h3>
+              <p style="font-size:0.9rem; color:var(--muted)">Available for 80+, PwD, essential service workers, and election staff. Apply to your ERO in advance using Form 12D. You will receive a physical ballot paper to mark and mail back before counting day.</p>
+            </div>
+          </div>
+        `
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "🏛️ Types of Elections in India",
+    steps: [
+      {
+        title: "🏛️ India's Three-Tier Structure",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🏛️ Three-Tier Democratic Structure</h2>
+          <p>India holds elections at three distinct levels of government. Together, they form the world's largest democratic exercise.</p>
+          
+          <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin: 3rem 0;">
+            <div style="background:var(--saffron); color:var(--navy); padding:1rem 2rem; border-radius:4px; font-weight:bold; width:200px; text-align:center">
+              UNION GOVT<br><span style="font-size:0.8rem; font-weight:normal">Lok Sabha (All India)</span>
+            </div>
+            <div style="background:#cc7a28; color:var(--white); padding:1rem 2rem; border-radius:4px; font-weight:bold; width:300px; text-align:center">
+              STATE GOVT<br><span style="font-size:0.8rem; font-weight:normal">Vidhan Sabha (States)</span>
+            </div>
+            <div style="background:#995c1e; color:var(--white); padding:1rem 2rem; border-radius:4px; font-weight:bold; width:400px; text-align:center">
+              LOCAL GOVT<br><span style="font-size:0.8rem; font-weight:normal">Panchayats & Municipalities</span>
+            </div>
+          </div>
+          
+          <div class="vs-card">
+            <h3 style="margin-top:0">🌍 Scale of India's Elections:</h3>
+            <p style="color:var(--muted); margin-bottom:0">96.8 crore registered voters • 10.5 lakh polling stations • 543 Lok Sabha constituencies • 4,033 Vidhan Sabha constituencies • ~30 lakh elected local representatives.</p>
+          </div>
+        `
+      },
+      {
+        title: "🏛️ Lok Sabha",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🏛️ Lok Sabha (House of the People)</h2>
+          <p>In each of the 543 Lok Sabha constituencies, voters directly elect one Member of Parliament (MP). The political party or coalition that wins 272+ seats forms the National Government, and their leader becomes Prime Minister.</p>
+          
+          <table class="vs-table" style="margin-top:2rem">
+            <tr><td><strong>System:</strong></td><td>First Past The Post (FPTP)</td></tr>
+            <tr><td><strong>Seats:</strong></td><td>543 elected</td></tr>
+            <tr><td><strong>Term:</strong></td><td>5 years</td></tr>
+            <tr><td><strong>Who Votes:</strong></td><td>All registered citizens 18+</td></tr>
+            <tr><td><strong>Who Contests:</strong></td><td>Citizens 25+ years old</td></tr>
+          </table>
+          
+          <div class="vs-card" style="margin-top:2rem">
+            <h3 style="margin-top:0">Reserved Seats:</h3>
+            <p style="margin-bottom:0; color:var(--muted)">84 seats reserved for Scheduled Castes (SC). 47 seats reserved for Scheduled Tribes (ST). Reservation extended until 2030.</p>
+          </div>
+        `
+      },
+      {
+        title: "🏛️ Rajya Sabha",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🏛️ Rajya Sabha (Council of States)</h2>
+          <p>Unlike the Lok Sabha, Rajya Sabha members are NOT directly elected by ordinary citizens. They are elected by the MLAs of State Assemblies.</p>
+          
+          <table class="vs-table" style="margin-top:2rem; margin-bottom:2rem">
+            <tr><td><strong>System:</strong></td><td>Proportional Representation (Single Transferable Vote)</td></tr>
+            <tr><td><strong>Seats:</strong></td><td>245 (233 elected + 12 nominated)</td></tr>
+            <tr><td><strong>Term:</strong></td><td>6 years (1/3rd retire every 2 years)</td></tr>
+            <tr><td><strong>Who Votes:</strong></td><td>Elected MLAs of States</td></tr>
+          </table>
+          
+          <div style="background:var(--navy-light); border:1px solid var(--border); padding:1.5rem; border-radius:8px">
+            <h3 style="margin-top:0; color:var(--saffron)">Permanent House</h3>
+            <p style="margin-bottom:0">The Rajya Sabha is never fully dissolved. Elections happen continuously as members complete their 6-year terms.</p>
+          </div>
+        `
+      },
+      {
+        title: "🗺️ State & Local Elections",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🗺️ State & Local Body Elections</h2>
+          
+          <div style="margin-bottom:2rem">
+            <h3 style="color:var(--saffron)">Vidhan Sabha (State Assembly)</h3>
+            <p style="color:var(--muted)">Directly elected by voters using FPTP. Members are MLAs. The majority party forms the State Government and appoints the Chief Minister. Terms are 5 years.</p>
+          </div>
+          
+          <div style="margin-bottom:2rem">
+            <h3 style="color:var(--saffron)">Panchayati Raj (Village)</h3>
+            <p style="color:var(--muted)">Three tiers: Gram Panchayat, Block Panchayat, Zila Parishad. Conducted by State Election Commissions. 33-50% seats reserved for women.</p>
+          </div>
+          
+          <div>
+            <h3 style="color:var(--saffron)">Municipalities (Urban)</h3>
+            <p style="color:var(--muted)">Municipal Corporations for large cities (Mayor, Corporators), Municipal Councils for towns. Responsible for local infrastructure and services.</p>
+          </div>
+        `
+      },
+      {
+        title: "🔄 Other Elections",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🔄 By-Elections & Presidential</h2>
+          
+          <div class="vs-card" style="margin-bottom:2rem">
+            <h3 style="margin-top:0">By-Elections (उपचुनाव)</h3>
+            <p style="color:var(--muted); margin-bottom:0">Held to fill a single vacancy caused by death, resignation, or disqualification of an MP/MLA. Must be held within 6 months. The winner serves only the remainder of the original 5-year term.</p>
+          </div>
+          
+          <div class="vs-card">
+            <h3 style="margin-top:0">Presidential Election</h3>
+            <p style="color:var(--muted)">Indirectly elected by an Electoral College consisting of all elected MPs (Lok Sabha + Rajya Sabha) and all elected MLAs. Uses Proportional Representation. The value of an MLA's vote varies based on their state's population.</p>
+          </div>
+        `
+      },
+      {
+        title: "🌍 Global Comparison",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🌍 How India Compares</h2>
+          
+          <div style="overflow-x:auto; margin-top:2rem">
+            <table class="vs-table">
+              <tr><th>Country</th><th>System</th><th>Voting Age</th><th>Compulsory?</th></tr>
+              <tr><td><strong>India</strong></td><td>FPTP</td><td>18</td><td>No</td></tr>
+              <tr><td><strong>UK</strong></td><td>FPTP</td><td>18</td><td>No</td></tr>
+              <tr><td><strong>USA</strong></td><td>Electoral College</td><td>18</td><td>No</td></tr>
+              <tr><td><strong>Germany</strong></td><td>Mixed (PR)</td><td>18</td><td>No</td></tr>
+              <tr><td><strong>Australia</strong></td><td>Preferential</td><td>18</td><td>Yes</td></tr>
+              <tr><td><strong>Brazil</strong></td><td>Two-Round</td><td>16 (opt), 18</td><td>Yes</td></tr>
+            </table>
+          </div>
+          
+          <div class="grid-2" style="margin-top:2rem">
+            <div class="vs-card">
+              <h3 style="margin-top:0">First Past The Post (FPTP)</h3>
+              <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0">Simple, fast, clear majorities. But a candidate can win with less than 50% of the vote (e.g. 30% wins if others get 25%, 25%, 20%). Used in India & UK.</p>
+            </div>
+            <div class="vs-card">
+              <h3 style="margin-top:0">Proportional Rep. (PR)</h3>
+              <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0">Every vote counts proportionally (30% vote = 30% seats). Often leads to coalition governments. Used in Israel & Germany.</p>
+            </div>
+          </div>
+        `
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "⚡ EVM & VVPAT Deep Dive",
+    steps: [
+      {
+        title: "📜 History of EVMs",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">📜 EVM Journey in India</h2>
+          
+          <div class="timeline" style="margin-top:2rem">
+            <div class="tl-item">
+              <div class="tl-dot">📍</div>
+              <div class="tl-content">
+                <div class="tl-date">1952</div>
+                <h3>First General Election</h3>
+                <p style="margin-bottom:0; color:var(--muted)">Used paper ballots. Voters placed ballot papers in separate boxes for each candidate.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">📍</div>
+              <div class="tl-content">
+                <div class="tl-date">1982</div>
+                <h3>First EVM Trial</h3>
+                <p style="margin-bottom:0; color:var(--muted)">First used experimentally in Paravur Assembly constituency, Kerala.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">📍</div>
+              <div class="tl-content">
+                <div class="tl-date">2004</div>
+                <h3>Nationwide Deployment</h3>
+                <p style="margin-bottom:0; color:var(--muted)">First Lok Sabha election where EVMs were used in ALL 543 constituencies.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">📍</div>
+              <div class="tl-content">
+                <div class="tl-date">2013</div>
+                <h3>VVPAT Introduced</h3>
+                <p style="margin-bottom:0; color:var(--muted)">Supreme Court ordered VVPAT to provide a paper trail for electronic voting.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "🔧 EVM Specs",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🔧 EVM Architecture</h2>
+          
+          <div class="grid-2" style="margin-top:2rem">
+            <div class="vs-card">
+              <h3 style="margin-top:0">🖥️ Control Unit</h3>
+              <ul style="padding-left:1.5rem; color:var(--muted); font-size:0.9rem">
+                <li>Operated by Polling Officer</li>
+                <li>Manufactured ONLY by BEL and ECIL (Govt)</li>
+                <li>Battery operated (no electricity needed)</li>
+                <li>Stores total votes in single-write memory</li>
+              </ul>
+            </div>
+            <div class="vs-card">
+              <h3 style="margin-top:0">⌨️ Ballot Unit</h3>
+              <ul style="padding-left:1.5rem; color:var(--muted); font-size:0.9rem">
+                <li>Used by voter in compartment</li>
+                <li>Up to 16 candidates per unit</li>
+                <li>Max 4 units can be linked (64 candidates)</li>
+                <li>Candidate labels printed locally</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "🔒 Security Features",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🔒 EVM Security Layers</h2>
+          
+          <div style="display:flex; flex-direction:column; gap:1rem; margin-top:2rem">
+            <div class="vs-card" style="padding:1rem">
+              <h3 style="margin:0; color:var(--saffron)">1. Physical Isolation</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--muted)">No WiFi, no Bluetooth, no internet, no USB port. Physically standalone machines.</p>
+            </div>
+            <div class="vs-card" style="padding:1rem">
+              <h3 style="margin:0; color:var(--saffron)">2. One-Time Programmable Chip</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--muted)">Software is burned into the chip at the factory and cannot be reprogrammed or altered.</p>
+            </div>
+            <div class="vs-card" style="padding:1rem">
+              <h3 style="margin:0; color:var(--saffron)">3. Double Randomization</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--muted)">Machines are randomized via software lottery before allocation to constituency, and again before allocation to booth.</p>
+            </div>
+            <div class="vs-card" style="padding:1rem">
+              <h3 style="margin:0; color:var(--saffron)">4. Mock Poll</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--muted)">1000+ votes cast before actual polling in presence of political agents to verify accuracy.</p>
+            </div>
+            <div class="vs-card" style="padding:1rem">
+              <h3 style="margin:0; color:var(--saffron)">5. Tamper-Evident Seals</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--muted)">Multiple physical numbered seals applied at every stage, signed by agents.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "❓ Controversies & Answers",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">❓ EVM Questions Answered</h2>
+          
+          <div style="margin-top:2rem">
+            <details style="background:var(--navy-light); padding:1rem; border-radius:8px; margin-bottom:1rem; cursor:pointer">
+              <summary style="font-weight:bold; color:var(--saffron)">Q: Can EVMs be hacked via mobile signals?</summary>
+              <p style="margin-top:1rem; margin-bottom:0; color:var(--muted)">No. EVMs have no wireless capability — no SIM card, no WiFi. This has been verified by technical experts.</p>
+            </details>
+            
+            <details style="background:var(--navy-light); padding:1rem; border-radius:8px; margin-bottom:1rem; cursor:pointer">
+              <summary style="font-weight:bold; color:var(--saffron)">Q: Can EVMs be tampered physically?</summary>
+              <p style="margin-top:1rem; margin-bottom:0; color:var(--muted)">Physical tampering breaks numbered seals. EVMs are guarded 24/7 in strong rooms by Central Armed Police Forces.</p>
+            </details>
+            
+            <details style="background:var(--navy-light); padding:1rem; border-radius:8px; margin-bottom:1rem; cursor:pointer">
+              <summary style="font-weight:bold; color:var(--saffron)">Q: Why don't Western democracies use EVMs?</summary>
+              <p style="margin-top:1rem; margin-bottom:0; color:var(--muted)">Some tried and reverted to paper due to lack of a paper trail. India introduced VVPAT specifically to solve this verifiability issue.</p>
+            </details>
+          </div>
+        `
+      },
+      {
+        title: "🗺️ Lifecycle of an EVM",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🗺️ Factory to Results</h2>
+          
+          <ol style="padding-left:1.5rem; line-height:2; margin-top:2rem; color:var(--muted)">
+            <li><strong style="color:var(--white)">Manufacturing:</strong> Built by BEL/ECIL.</li>
+            <li><strong style="color:var(--white)">First Level Checking:</strong> Tested in front of parties.</li>
+            <li><strong style="color:var(--white)">Ballot Input:</strong> Printed candidate lists inserted.</li>
+            <li><strong style="color:var(--white)">Randomization:</strong> Assigned to random booths.</li>
+            <li><strong style="color:var(--white)">Mock Poll:</strong> Tested on polling morning.</li>
+            <li><strong style="color:var(--white)">Polling Day:</strong> Sealed and used for voting.</li>
+            <li><strong style="color:var(--white)">Strong Room:</strong> Stored under 24/7 guard.</li>
+            <li><strong style="color:var(--white)">Counting Day:</strong> Result button pressed for tally.</li>
+            <li><strong style="color:var(--white)">Storage:</strong> Kept for 45 days in case of court disputes.</li>
+          </ol>
+        `
+      },
+      {
+        title: "⚖️ EVM vs Paper Ballot",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">⚖️ Honest Comparison</h2>
+          
+          <table class="vs-table" style="margin-top:2rem">
+            <tr>
+              <th>Feature</th>
+              <th>Paper Ballot</th>
+              <th>EVM + VVPAT</th>
+            </tr>
+            <tr>
+              <td><strong>Speed</strong></td>
+              <td>Slow (days to count)</td>
+              <td>Fast (hours to count)</td>
+            </tr>
+            <tr>
+              <td><strong>Accuracy</strong></td>
+              <td>Human error possible</td>
+              <td>Machine precision</td>
+            </tr>
+            <tr>
+              <td><strong>Invalid Votes</strong></td>
+              <td>High (bad ink marks)</td>
+              <td>Zero</td>
+            </tr>
+            <tr>
+              <td><strong>Booth Capturing</strong></td>
+              <td>Easy ballot stuffing</td>
+              <td>Slow (5 votes/min limit)</td>
+            </tr>
+            <tr>
+              <td><strong>Verifiability</strong></td>
+              <td>Physical paper count</td>
+              <td>Electronic + Sample Paper Audit</td>
+            </tr>
+          </table>
+        `
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: "📊 How Votes are Counted",
+    steps: [
+      {
+        title: "🔒 The Strong Room",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🔒 The Strong Room</h2>
+          <p>After polling ends, EVMs are transported under heavy security to a centralized location called the Strong Room until counting day.</p>
+          
+          <div class="vs-card" style="margin-top:2rem">
+            <h3 style="margin-top:0">Security Measures:</h3>
+            <ul style="padding-left:1.5rem; margin-bottom:0; color:var(--muted)">
+              <li><strong>Locks:</strong> Multiple padlocks by RO and candidates.</li>
+              <li><strong>CCTV:</strong> 24/7 video surveillance.</li>
+              <li><strong>Guards:</strong> Central Armed Police Forces (CAPF) outside.</li>
+              <li><strong>Agents:</strong> Candidate agents can camp outside 24/7 to watch.</li>
+            </ul>
+          </div>
+          
+          <div style="background:var(--navy-light); padding:1rem; border-radius:8px; margin-top:1.5rem">
+            <h3 style="margin-top:0; color:var(--saffron)">Form 17C</h3>
+            <p style="margin-bottom:0; font-size:0.9rem">Prepared at the polling booth, it records the exact number of votes cast. Candidates use it on counting day to ensure the EVM count matches the booth record.</p>
+          </div>
+        `
+      },
+      {
+        title: "📊 Counting Setup",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">📊 Counting Day Setup</h2>
+          
+          <p>Counting takes place in large halls with typically 14 counting tables. A constituency with 200 polling stations will require about 14-15 rounds of counting.</p>
+          
+          <div class="grid-2" style="margin-top:2rem">
+            <div class="vs-card">
+              <h3 style="margin-top:0">Who is Present?</h3>
+              <ul style="padding-left:1.5rem; margin-bottom:0; color:var(--muted); font-size:0.9rem">
+                <li>Returning Officer (RO)</li>
+                <li>ECI Counting Observers</li>
+                <li>Candidate Counting Agents (1 per table)</li>
+                <li>Counting Staff</li>
+              </ul>
+            </div>
+            <div class="vs-card">
+              <h3 style="margin-top:0">Pre-Checks</h3>
+              <ul style="padding-left:1.5rem; margin-bottom:0; color:var(--muted); font-size:0.9rem">
+                <li>EVM seals checked</li>
+                <li>Seals verified against Form 17C</li>
+                <li>Lots drawn for the 5 VVPAT booths</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "🔄 The Counting Process",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🔄 Round by Round</h2>
+          
+          <div style="border-left: 4px solid var(--saffron); padding-left: 1rem; margin-bottom: 2rem">
+            <strong>8:00 AM:</strong> Counting always begins with Postal Ballots (manual count). EVM counting starts 30 minutes later.
+          </div>
+          
+          <div style="background:var(--navy-light); padding:1.5rem; border-radius:8px; margin-bottom:2rem">
+            <h3 style="margin-top:0">Interactive Tally Simulator</h3>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem">
+              <span id="tally-round-txt">Round 0 / 5</span>
+              <button class="vs-btn vs-btn--primary" id="btn-start-count" onclick="LearnModule.startTally()">Start Count</button>
+            </div>
+            <table class="vs-table" style="font-family:monospace; text-align:right">
+              <tr><th style="text-align:left">Candidate</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th><th>Total</th></tr>
+              <tr><td style="text-align:left">Candidate A</td><td id="r1-a">-</td><td id="r2-a">-</td><td id="r3-a">-</td><td id="r4-a">-</td><td id="r5-a">-</td><td id="tot-a" style="font-weight:bold; color:var(--saffron)">0</td></tr>
+              <tr><td style="text-align:left">Candidate B</td><td id="r1-b">-</td><td id="r2-b">-</td><td id="r3-b">-</td><td id="r4-b">-</td><td id="r5-b">-</td><td id="tot-b" style="font-weight:bold; color:var(--saffron)">0</td></tr>
+            </table>
+          </div>
+          
+          <p style="font-size:0.9rem; color:var(--muted)"><em>Note: Early TV "trends" show incomplete counts. A candidate leading in Round 2 might lose by Round 15.</em></p>
+        `
+      },
+      {
+        title: "🧾 VVPAT Verification",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">🧾 The VVPAT Paper Count</h2>
+          <p>In each constituency, 5 polling stations are randomly selected by draw of lots for VVPAT verification.</p>
+          
+          <ol style="padding-left:1.5rem; line-height:2; margin-top:2rem; color:var(--muted)">
+            <li>RO draws 5 polling stations by lot.</li>
+            <li>VVPAT boxes opened and slips sorted by candidate.</li>
+            <li>Slips manually counted.</li>
+            <li>Count compared against the electronic EVM total.</li>
+            <li>If there is a mismatch, the VVPAT paper count overrides the EVM.</li>
+          </ol>
+          
+          <div class="vs-card" style="margin-top:2rem">
+            <h3 style="margin-top:0; color:var(--saffron)">Supreme Court Ruling</h3>
+            <p style="margin-bottom:0; font-size:0.9rem">In April 2024, the Supreme Court upheld the 5-booth system, noting there was no evidence of systematic EVM-VVPAT mismatches in past elections.</p>
+          </div>
+        `
+      },
+      {
+        title: "📋 Declaration of Results",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">📋 From Count to Official Result</h2>
+          
+          <div class="grid-2" style="margin-top:2rem">
+            <div class="vs-card">
+              <h3 style="margin-top:0">1. Form 20</h3>
+              <p style="font-size:0.9rem; color:var(--muted)">The RO prepares Form 20 — the Final Result Sheet listing all candidates and votes. Signed by RO and agents.</p>
+            </div>
+            <div class="vs-card">
+              <h3 style="margin-top:0">2. Declaration</h3>
+              <p style="font-size:0.9rem; color:var(--muted)">RO formally announces the winner and margin of victory over a public address system.</p>
+            </div>
+            <div class="vs-card">
+              <h3 style="margin-top:0">3. Certificate</h3>
+              <p style="font-size:0.9rem; color:var(--muted)">The winner receives the Certificate of Election as proof they are now an MP/MLA.</p>
+            </div>
+            <div class="vs-card">
+              <h3 style="margin-top:0">4. Notification</h3>
+              <p style="font-size:0.9rem; color:var(--muted)">ECI officially notifies the Parliament/Assembly of the results so members can take oath.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "⚖️ Disputes & Recounts",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">⚖️ Disputes & Recounts</h2>
+          
+          <div style="background:var(--navy-light); padding:1.5rem; border-radius:8px; margin-bottom:2rem">
+            <h3 style="margin-top:0">Election Petition</h3>
+            <p style="color:var(--muted); margin-bottom:0">Any candidate/voter can challenge a result in the High Court within 45 days. Grounds include corrupt practices, bribery, or improper nomination. The court can void the election or disqualify the winner.</p>
+          </div>
+          
+          <div class="vs-card">
+            <h3 style="margin-top:0">Recounts</h3>
+            <p style="color:var(--muted); margin-bottom:0">Candidates can request a recount before the result is declared. In EVM elections, a recount simply means pressing the Result button again to re-verify the electronic memory.</p>
+          </div>
+        `
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "🚨 Model Code of Conduct (MCC)",
+    steps: [
+      {
+        title: "📋 What is the MCC?",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">📋 Understanding the MCC</h2>
+          <p>The Model Code of Conduct is a set of guidelines issued by the ECI that political parties, candidates, and governments must follow from the date elections are announced until results are declared.</p>
+          
+          <div style="border-left: 4px solid var(--saffron); padding-left: 1rem; margin: 2rem 0">
+            <strong>Important:</strong> The MCC is NOT a law enacted by Parliament. However, it is strictly enforced by the ECI under Article 324 of the Constitution.
+          </div>
+          
+          <h3>Four Main Purposes:</h3>
+          <ul style="padding-left:1.5rem; color:var(--muted); line-height:1.8">
+            <li><strong>Level Playing Field:</strong> Prevent ruling party from misusing govt machinery.</li>
+            <li><strong>Clean Campaign:</strong> Prevent hate speech and divisive appeals.</li>
+            <li><strong>Voter Freedom:</strong> Prevent bribery and intimidation.</li>
+            <li><strong>Govt Neutrality:</strong> Prevent announcement of new schemes to woo voters.</li>
+          </ul>
+        `
+      },
+      {
+        title: "✅ Do's and ❌ Don'ts",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">✅ Do's and ❌ Don'ts</h2>
+          
+          <div class="grid-2" style="margin-top:2rem">
+            <div style="background:rgba(19,136,8,0.1); border:1px solid var(--green); padding:1rem; border-radius:8px">
+              <h3 style="color:var(--green); margin-top:0">✅ Allowed</h3>
+              <ul style="padding-left:1rem; color:var(--white); font-size:0.9rem; margin-bottom:0; line-height:1.8">
+                <li>Hold public rallies (with permission)</li>
+                <li>Distribute manifestos</li>
+                <li>Door-to-door campaigning</li>
+                <li>Routine govt administration</li>
+              </ul>
+            </div>
+            
+            <div style="background:rgba(229,62,62,0.1); border:1px solid #E53E3E; padding:1rem; border-radius:8px">
+              <h3 style="color:#E53E3E; margin-top:0">❌ Prohibited</h3>
+              <ul style="padding-left:1rem; color:var(--white); font-size:0.9rem; margin-bottom:0; line-height:1.8">
+                <li>Using religion/caste for votes</li>
+                <li>Using places of worship for rallies</li>
+                <li>Announcing new govt schemes</li>
+                <li>Using govt vehicles for campaign</li>
+                <li>Campaigning within 48h of polling</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "⭐ Star Campaigners",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">⭐ Star Campaigners</h2>
+          <p>A Star Campaigner is a prominent party leader who campaigns across multiple constituencies. They are granted this status to exclude their travel expenses from the local candidate's expenditure limit.</p>
+          
+          <div class="vs-card" style="margin-top:2rem">
+            <h3 style="margin-top:0">The Rules:</h3>
+            <ul style="padding-left:1.5rem; color:var(--muted); font-size:0.9rem; margin-bottom:0; line-height:1.8">
+              <li>National parties get up to 40 star campaigners.</li>
+              <li>State parties get up to 20 star campaigners.</li>
+              <li>Their travel costs (flights/choppers) are borne by the party, not the candidate.</li>
+              <li>If the candidate is on stage with them, stage setup costs are shared.</li>
+              <li>Even star campaigners must follow MCC rules strictly.</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        title: "💰 Expenditure Limits",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">💰 Election Expenditure</h2>
+          <p>Candidates must maintain detailed accounts of election expenses and submit them within 30 days of results. Exceeding the limit results in disqualification.</p>
+          
+          <table class="vs-table" style="margin-top:2rem; margin-bottom:2rem">
+            <tr><th>Election</th><th>Large States</th><th>Small States/UTs</th></tr>
+            <tr><td><strong>Lok Sabha</strong></td><td>₹95 Lakh</td><td>₹75 Lakh</td></tr>
+            <tr><td><strong>Vidhan Sabha</strong></td><td>₹40 Lakh</td><td>₹28 Lakh</td></tr>
+          </table>
+          
+          <div class="vs-card">
+            <h3 style="margin-top:0">How ECI Tracks Spending:</h3>
+            <p style="color:var(--muted); font-size:0.9rem; margin-bottom:0">ECI deploys Expenditure Monitoring Teams, Flying Squads, and Video Teams. All political ads in media must be pre-certified and are tracked by the MCMC.</p>
+          </div>
+        `
+      },
+      {
+        title: "📱 cVIGIL App",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">📱 Report via cVIGIL</h2>
+          <p>cVIGIL is the ECI's official mobile app for citizens to report MCC violations in real time.</p>
+          
+          <div class="timeline" style="margin-top:2rem">
+            <div class="tl-item">
+              <div class="tl-dot">📍</div>
+              <div class="tl-content">
+                <div class="tl-date">Step 1</div>
+                <h3>Capture Evidence</h3>
+                <p style="margin-bottom:0; color:var(--muted); font-size:0.9rem">Take a photo/video via the app. It auto-tags your GPS location.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">📍</div>
+              <div class="tl-content">
+                <div class="tl-date">Step 2</div>
+                <h3>Select Violation</h3>
+                <p style="margin-bottom:0; color:var(--muted); font-size:0.9rem">E.g., Money distribution, liquor, illegal banners, hate speech.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">📍</div>
+              <div class="tl-content">
+                <div class="tl-date">Step 3</div>
+                <h3>100-Minute Action</h3>
+                <p style="margin-bottom:0; color:var(--muted); font-size:0.9rem">Flying Squads respond within 100 minutes. Your identity remains anonymous.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "⚖️ Consequences",
+        html: `
+          <h2 style="margin-top:0; color:var(--saffron);">⚖️ Consequences of Violations</h2>
+          
+          <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:2rem">
+            <div style="background:var(--navy-light); padding:1rem; border-radius:4px; border-left:4px solid yellow">
+              <strong>Level 1: Warning</strong> - ECI issues formal warning for minor issues.
+            </div>
+            <div style="background:var(--navy-light); padding:1rem; border-radius:4px; border-left:4px solid orange">
+              <strong>Level 2: Notice</strong> - Candidate asked to explain actions formally.
+            </div>
+            <div style="background:var(--navy-light); padding:1rem; border-radius:4px; border-left:4px solid orangered">
+              <strong>Level 3: FIR</strong> - Police case filed for bribery, hate speech.
+            </div>
+            <div style="background:var(--navy-light); padding:1rem; border-radius:4px; border-left:4px solid red">
+              <strong>Level 4: Campaign Ban</strong> - Candidate/Star Campaigner barred from rallies.
+            </div>
+            <div style="background:var(--navy-light); padding:1rem; border-radius:4px; border-left:4px solid darkred">
+              <strong>Level 5: Disqualification</strong> - Election voided, barred for up to 6 years.
+            </div>
+          </div>
+          
+          <div class="vs-card" style="margin-top:2rem">
+            <h3 style="margin-top:0; color:var(--saffron)">Did You Know?</h3>
+            <p style="color:var(--muted); font-size:0.9rem; margin-bottom:0">In the 2024 Lok Sabha elections, ECI seized over ₹4,650 crore in cash, liquor, drugs, and freebies meant to influence voters.</p>
+          </div>
+        `
+      }
+    ]
+  }
+];
+
+      const LearnModule = {
+        currentModId: 0,
+        currentStepIdx: 0,
+        init() {
+          const m = document.getElementById('learn-menu');
+          m.innerHTML = '';
+          LearnData.forEach((mod) => {
+            const isDone = AppState.get('modulesDone').includes(mod.id);
+            m.innerHTML += `<button class="module-btn ${mod.id === 0 ? 'active' : ''}" onclick="LearnModule.load(${mod.id})" id="btn-mod-${mod.id}">
+              <span>${mod.title}</span><div class="mod-prog-circle ${isDone ? 'done' : ''}"></div>
+            </button>`;
+          });
+          this.load(0);
+        },
+        load(modId) {
+          this.currentModId = modId;
+          this.currentStepIdx = 0;
+          document.querySelectorAll('.module-btn').forEach(b => b.classList.remove('active'));
+          document.getElementById('btn-mod-' + modId).classList.add('active');
+          this.renderStep();
+        },
+        renderStep() {
+          const c = document.getElementById('learn-content');
+          const mod = LearnData[this.currentModId];
+          const step = mod.steps[this.currentStepIdx];
+          const total = mod.steps.length;
+          
+          let navHtml = `<div class="wizard-nav">`;
+          if (this.currentStepIdx > 0) {
+            navHtml += `<button class="vs-btn vs-btn--secondary" onclick="LearnModule.prevStep()">← Back</button>`;
+          } else {
+            navHtml += `<div></div>`;
+          }
+          
+          if (this.currentStepIdx < total - 1) {
+            navHtml += `<button class="vs-btn vs-btn--primary" onclick="LearnModule.nextStep()">Next Step →</button>`;
+          } else {
+            navHtml += `<div style="display:flex; gap:10px">
+              <button class="vs-btn vs-btn--secondary" onclick="LearnModule.markDone()">Mark Complete ✓</button>
+              <button class="vs-btn vs-btn--primary" onclick="Router.navigate('quiz')">Take Quiz →</button>
+            </div>`;
+          }
+          navHtml += `</div>`;
+          
+          c.innerHTML = `
+            <div style="display:flex; justify-content:space-between; color:var(--muted); font-size:0.85rem; margin-bottom:10px">
+              <span>${mod.title}</span>
+              <span>Step ${this.currentStepIdx + 1} of ${total}</span>
+            </div>
+            <div class="wizard-progress">
+              <div class="wizard-bar" style="width: ${((this.currentStepIdx + 1) / total) * 100}%"></div>
+            </div>
+            <div class="wizard-step active" style="min-height: 300px">
+              ${step.html}
+            </div>
+            ${navHtml}
+          `;
+        },
+        nextStep() {
+          this.currentStepIdx++;
+          this.renderStep();
+        },
+        prevStep() {
+          this.currentStepIdx--;
+          this.renderStep();
+        },
+        markDone() {
+          const d = AppState.get('modulesDone');
+          if (!d.includes(this.currentModId)) {
+            d.push(this.currentModId);
+            AppState.set('modulesDone', d);
+            document.querySelector(`#btn-mod-${this.currentModId} .mod-prog-circle`).classList.add('done');
+            Utils.toast('Module completed!', 'success');
+            if (d.length === 6) AppState.awardBadge('Scholar');
+          }
+        },
+        checkAge() {
+          const dob = document.getElementById('age-check-input').value;
+          if(!dob) return;
+          const birthDate = new Date(dob);
+          const today = new Date();
+          let age = today.getFullYear() - birthDate.getFullYear();
+          const m = today.getMonth() - birthDate.getMonth();
+          if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+          }
+          const res = document.getElementById('age-check-result');
+          if (age >= 18) {
+            res.textContent = `✅ You are ${age} years old — Eligible!`;
+            res.style.color = 'var(--green)';
+          } else {
+            const turn18 = new Date(birthDate.getFullYear() + 18, birthDate.getMonth(), birthDate.getDate());
+            res.textContent = `⏳ You will be eligible on ${turn18.toDateString()}`;
+            res.style.color = 'var(--saffron)';
+          }
+        },
+        castVote(candidateName) {
+          document.getElementById('evm-lcd').textContent = 'VOTED';
+          document.querySelectorAll('.evm-lamp').forEach(l=>l.classList.remove('on'));
+          event.target.nextElementSibling.classList.add('on');
+          
+          const v = document.getElementById('vvpat-slip');
+          document.getElementById('vvpat-name').textContent = candidateName;
+          document.getElementById('vvpat-container').style.display = 'block';
+          
+          setTimeout(() => v.classList.add('show'), 100);
+          setTimeout(() => {
+            v.classList.remove('show');
+            document.getElementById('evm-lcd').textContent = 'READY';
+            document.querySelectorAll('.evm-lamp').forEach(l=>l.classList.remove('on'));
+          }, 7000);
+        },
+        startTally() {
+          const btn = document.getElementById('btn-start-count');
+          btn.disabled = true;
+          let r = 1;
+          const aVals = [542, 420, 610, 480, 520];
+          const bVals = [389, 450, 410, 500, 390];
+          let aTot = 0; let bTot = 0;
+          
+          const intv = setInterval(() => {
+            if (r > 5) {
+              clearInterval(intv);
+              btn.disabled = false;
+              btn.textContent = "Restart Count";
+              return;
+            }
+            document.getElementById('tally-round-txt').textContent = `Round ${r} / 5`;
+            document.getElementById(`r${r}-a`).textContent = aVals[r-1];
+            document.getElementById(`r${r}-b`).textContent = bVals[r-1];
+            aTot += aVals[r-1]; bTot += bVals[r-1];
+            document.getElementById('tot-a').textContent = aTot;
+            document.getElementById('tot-b').textContent = bTot;
+            r++;
+          }, 1500);
+        }
+      };
+
+const QuizModule = {
+        questions: [
+          { q: "Minimum age to vote?", o: ["16", "18", "21", "25"], a: 1, e: "Article 326 sets it to 18." },
+          { q: "Form for new voter?", o: ["Form 4", "Form 6", "Form 8", "Form 10"], a: 1, e: "Form 6 is used." },
+          { q: "What is VVPAT?", o: ["Verify Print", "Voter Verifiable Paper Audit Trail", "Valid Vote", "Virtual Vote"], a: 1, e: "Paper audit trail." },
+          { q: "NOTA stands for?", o: ["No Option", "None of the Above", "Not Applicable", "New Option"], a: 1, e: "Introduced in 2013." },
+          { q: "Lok Sabha term?", o: ["4 Yrs", "5 Yrs", "6 Yrs", "Life"], a: 1, e: "5 years under Art 83." }
+          // Truncated for brevity, normally 20
+        ],
+        curr: 0, score: 0,
+        start() {
+          this.curr = 0; this.score = 0;
+          document.getElementById('quiz-start').style.display = 'none';
+          document.getElementById('quiz-area').style.display = 'block';
+          this.render();
+          AppState.awardBadge('First Vote');
+        },
+        render() {
+          const q = this.questions[this.curr];
+          document.getElementById('q-num').textContent = this.curr + 1;
+          document.getElementById('q-score').textContent = this.score;
+          document.getElementById('q-bar').style.width = ((this.curr) / this.questions.length * 100) + '%';
+          document.getElementById('q-text').textContent = q.q;
+
+          const opts = document.getElementById('q-options');
+          opts.innerHTML = '';
+          q.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'q-opt'; b.textContent = opt;
+            b.onclick = () => this.answer(i, b);
+            opts.appendChild(b);
+          });
+          document.getElementById('q-exp').style.display = 'none';
+          document.getElementById('q-next-wrap').style.display = 'none';
+        },
+        answer(i, btn) {
+          const q = this.questions[this.curr];
+          const btns = document.querySelectorAll('.q-opt');
+          btns.forEach(b => b.disabled = true);
+
+          if (i === q.a) { btn.classList.add('correct'); this.score++; }
+          else { btn.classList.add('wrong'); btns[q.a].classList.add('correct'); }
+
+          document.getElementById('q-score').textContent = this.score;
+          const exp = document.getElementById('q-exp');
+          exp.innerHTML = `<strong>Explanation:</strong> ${q.e}`;
+          exp.style.display = 'block';
+          document.getElementById('q-next-wrap').style.display = 'block';
+        },
+        next() {
+          this.curr++;
+          if (this.curr < this.questions.length) this.render();
+          else this.end();
+        },
+        end() {
+          document.getElementById('quiz-area').style.display = 'none';
+          const r = document.getElementById('quiz-results');
+          r.style.display = 'block';
+
+          document.getElementById('score-text-val').textContent = `${this.score}/${this.questions.length}`;
+          const pct = this.score / this.questions.length;
+          document.getElementById('score-svg-val').style.strokeDashoffset = 440 - (440 * pct);
+
+          document.getElementById('score-badge').textContent = pct > 0.8 ? '🏆 Election Expert' : '📚 Informed Citizen';
+
+          const best = AppState.get('bestScore');
+          if (this.score > best) {
+            AppState.set('bestScore', this.score);
+            document.getElementById('quiz-best-score').textContent = this.score;
+          }
+          if (pct === 1) AppState.awardBadge('Election Expert');
+        },
+        reset() {
+          document.getElementById('quiz-results').style.display = 'none';
+          document.getElementById('quiz-start').style.display = 'block';
+        }
+      };
+
+      const TimelineModule = {
+        data: {
+          "Uttar Pradesh": [
+            { d: "Jan 5", e: "Announcement", c: "ECI announces dates." },
+            { d: "Jan 10", e: "Registration Deadline", c: "Last day for rolls." },
+            { d: "Feb 10", e: "Polling", c: "Voting day." },
+            { d: "Mar 10", e: "Counting", c: "Results." }
+          ]
+        },
+        render() {
+          const s = document.getElementById('tl-state').value;
+          const t = document.getElementById('tl-list');
+          t.innerHTML = '';
+          if (this.data[s]) {
+            this.data[s].forEach(item => {
+              t.innerHTML += `<div class="tl-item"><div class="tl-dot">📍</div><div class="tl-content"><div class="tl-date">${item.d}</div><h3>${item.e}</h3><p>${item.c}</p></div></div>`;
+            });
+          } else {
+            t.innerHTML = '<p>Select a state to view timeline.</p>';
+          }
+          AppState.awardBadge('Planner');
+        }
+      };
+
+      const GlossaryModule = {
+        terms: [
+          { t: "EPIC", c: "Registration", d: "Elector's Photo Identity Card." },
+          { t: "EVM", c: "Tech", d: "Electronic Voting Machine." },
+          { t: "NOTA", c: "Process", d: "None Of The Above." },
+          { t: "MCC", c: "Rules", d: "Model Code of Conduct." },
+          { t: "VVPAT", c: "Tech", d: "Voter Verifiable Paper Audit Trail." }
+        ],
+        init() {
+          const cats = ['All', ...new Set(this.terms.map(t => t.c))];
+          const f = document.getElementById('gloss-filters');
+          cats.forEach((c, i) => {
+            f.innerHTML += `<button class="filter-pill ${i === 0 ? 'active' : ''}" onclick="GlossaryModule.filter('${c}', this)">${c}</button>`;
+          });
+
+          document.getElementById('gloss-input').addEventListener('input', Utils.debounce(e => {
+            this.render(e.target.value, document.querySelector('.filter-pill.active').textContent);
+          }, 200));
+
+          this.render('', 'All');
+        },
+        filter(c, btn) {
+          document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          this.render(document.getElementById('gloss-input').value, c);
+        },
+        render(q, cat) {
+          const g = document.getElementById('gloss-grid');
+          g.innerHTML = '';
+          q = q.toLowerCase();
+          let res = this.terms.filter(t => (cat === 'All' || t.c === cat) && (t.t.toLowerCase().includes(q) || t.d.toLowerCase().includes(q)));
+
+          document.getElementById('gloss-count').textContent = `${res.length} terms found`;
+          res.forEach(t => {
+            g.innerHTML += `<div class="vs-card gloss-card"><span class="gloss-badge" style="align-self:flex-start">${t.c}</span><h3 class="gloss-term">${t.t}</h3><p class="gloss-def">${t.d}</p><button class="vs-btn vs-btn--secondary" style="padding:0.5rem;font-size:0.8rem" onclick="GlossaryModule.ask('${t.t}')">Ask AI →</button></div>`;
+          });
+        },
+        ask(t) {
+          Router.navigate('chat');
+          ChatModule.sendText(`Explain ${t} in detail`);
+        }
+      };
+
+      const ToolsModule = {
+        init() {
+          const t = [
+            { i: '🗺️', n: 'Google Maps', d: 'Find polling booth', l: 'https://maps.google.com' },
+            { i: '📅', n: 'Calendar', d: 'Track dates', l: 'https://calendar.google.com' },
+            { i: '🌐', n: 'Translate', d: 'Read in local lang', l: 'https://translate.google.com' },
+            { i: '🔍', n: 'Search', d: 'Verify facts', l: 'https://google.com' },
+            { i: '🤖', n: 'Google AI Studio', d: 'Powered by Google Gemini', l: 'https://aistudio.google.com' }
+          ];
+          const g = document.getElementById('tools-grid');
+          t.forEach(item => {
+            const bg = item.i === '🤖' ? 'background: linear-gradient(135deg, rgba(26,115,232,0.1), rgba(138,43,226,0.1)); border-color: rgba(26,115,232,0.3);' : '';
+            g.innerHTML += `<a href="${item.l}" target="_blank" class="vs-card tool-card" style="text-decoration:none;color:inherit; ${bg}" onclick="AppState.awardBadge('Connected Citizen')"><span class="tool-icon">${item.i}</span><h3>${item.n}</h3><p>${item.d}</p><span style="color:var(--saffron);font-weight:bold;font-size:0.9rem">Open →</span></a>`;
+          });
+        }
+      };
+
+      const DashboardModule = {
+        update() {
+          document.getElementById('dash-quiz-val').textContent = AppState.get('bestScore');
+          document.getElementById('dash-mod-val').textContent = `${AppState.get('modulesDone').length}/6`;
+          document.getElementById('dash-chat-val').textContent = AppState.get('chatHistory').length;
+
+          const earned = AppState.get('badges');
+          document.getElementById('dash-badge-val').textContent = earned.length;
+
+          const bList = ['First Vote', 'Scholar', 'Election Expert', 'Curious Voter', 'Planner', 'Connected Citizen'];
+          const bg = document.getElementById('badges-grid');
+          bg.innerHTML = '';
+          bList.forEach(b => {
+            const isE = earned.includes(b);
+            bg.innerHTML += `<div class="badge-item ${isE ? 'earned' : ''}" title="${isE ? 'Earned!' : 'Locked'}"><div class="badge-icon">🏅</div><div class="badge-title">${b}</div></div>`;
+          });
+        }
+      };
+
+      const App = {
+        init() {
+          AppState.init();
+          Router.init();
+
+          document.getElementById('quiz-best-score').textContent = AppState.get('bestScore');
+
+          HomeModule.init();
+          ChatModule.init();
+          LearnModule.init();
+          TimelineModule.render();
+          GlossaryModule.init();
+          ToolsModule.init();
+
+          // Keyboard listeners
+          document.addEventListener('keydown', e => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            if (e.key === '?') document.getElementById('keys-modal').classList.add('active');
+            if (e.key === '/') { e.preventDefault(); Router.navigate('chat'); document.getElementById('chat-input').focus(); }
+            if (e.key === 'h') Router.navigate('home');
+            if (e.key === 'c') Router.navigate('chat');
+            if (e.key === 'l') Router.navigate('learn');
+            if (e.key === 'q') Router.navigate('quiz');
+            if (e.key === 'Escape') document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+          });
+        },
+
+        toggleLang() {
+          const l = AppState.get('lang') === 'en' ? 'hi' : 'en';
+          AppState.set('lang', l);
+          window.document.documentElement.lang = l;
+          alert(`Language switched to ${l.toUpperCase()} (Text translation to be implemented via external JSON dict)`);
+        }
+      };
+
+      // Expose globally for inline onclicks
+      window.App = App;
+      window.AppState = AppState;
+      window.ChatModule = ChatModule;
+      window.LearnModule = LearnModule;
+      window.QuizModule = QuizModule;
+      window.TimelineModule = TimelineModule;
+      window.GlossaryModule = GlossaryModule;
+      window.Router = Router;
+
+      window.addEventListener('DOMContentLoaded', () => App.init());
+
+    })();
+  </script>
+</body>
+
+</html>
